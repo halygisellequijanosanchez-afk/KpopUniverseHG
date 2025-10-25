@@ -1,0 +1,2687 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="shortcut icon" href="Kpop archivos/logokpopheart.png" type="image/x-icon">
+  <title>🌟 K-Pop Universe</title>
+  <style>
+    :root{
+      --bg1:#060918;
+      --bg2:#0a1024;
+      --accent:#ff3b6f;
+      --text:#f8f9fc;
+      --card:#11182f;
+      --muted:#a3adc2;
+      --highlight:#ffb4d3;
+    }
+    *{box-sizing:border-box;scroll-behavior:smooth;}
+    body{
+      margin:0;
+      font-family:'Poppins',sans-serif;
+      background:linear-gradient(180deg,var(--bg1),var(--bg2));
+      color:var(--text);
+      line-height:1.6;
+    }
+    header{
+      display:flex;justify-content:space-between;align-items:center;
+      padding:18px 50px;
+      background:rgba(10,16,36,0.8);backdrop-filter:blur(10px);
+      position:sticky;top:0;z-index:1000;
+    }
+    header h2{color:var(--highlight);margin:0;}
+    nav a{
+      color:var(--text);margin-left:22px;text-decoration:none;
+      font-weight:600;transition:0.3s;
+    }
+    nav a:hover{color:var(--accent);}
+    section{padding:60px 20px;max-width:1200px;margin:auto;}
+    h1,h2{text-align:center;}
+    h2{color:var(--highlight);margin-bottom:20px;}
+    .hero{
+      display:flex;flex-wrap:wrap;align-items:center;justify-content:space-around;
+      background:radial-gradient(circle at 30% 30%,rgba(255,59,111,0.4),transparent 70%);
+      padding:60px 20px;text-align:center;
+    }
+    .hero-content{max-width:500px;}
+    .hero h1{
+      font-size:58px;margin:0;
+      background:linear-gradient(90deg,#ff3b6f,#ffb4d3,#fefefe);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      animation: shine 3s infinite alternate;
+    }
+    @keyframes shine{from{opacity:0.7;}to{opacity:1;}}
+    .hero p{font-size:1.1rem;color:var(--muted);}
+    .hero img{
+      width:420px;border-radius:18px;box-shadow:0 0 20px rgba(255,59,111,0.4);
+      transition:transform 0.4s;margin-top:10px;
+    }
+    .hero img:hover{transform:scale(1.03);}
+    .groups{
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:18px;
+    }
+    .card{
+      background:var(--card);border-radius:14px;padding:14px;text-align:center;
+      transition:0.3s;box-shadow:0 0 10px rgba(0,0,0,0.4);
+      cursor:pointer;
+      position:relative;
+    }
+    .card:hover{transform:translateY(-5px);box-shadow:0 0 18px rgba(255,59,111,0.3);}
+    .card img{
+      width:100%;height:180px;object-fit:cover;border-radius:12px;margin-bottom:10px;
+      background:linear-gradient(135deg, var(--accent), var(--highlight));
+    }
+    .muted{color:var(--muted);}
+    table{border-collapse:collapse;width:100%;background:transparent;margin-top:20px;}
+    th,td{padding:10px;border-bottom:1px solid rgba(255,255,255,0.05);text-align:left;}
+    th{color:var(--highlight);}
+    footer{text-align:center;padding:20px;margin-top:40px;font-size:0.9rem;color:var(--muted);}
+    button{
+      background:var(--accent);border:none;border-radius:10px;padding:10px 18px;
+      color:white;font-weight:600;cursor:pointer;transition:0.3s;
+      margin: 5px;
+    }
+    .tabla {
+            width: 100%;
+            margin-top: 1rem;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        
+    .tabla caption {
+            font-size: 2rem;
+            margin: 1rem;
+            font-weight: bold;
+            color: #ffdf6c;
+        }
+        
+    .tabla th,
+    .tabla td {
+            padding: 1rem;
+            text-align: center;
+        }
+        
+    .tabla tr:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transition: 0.3s;
+        }
+        
+    .tablaimg {
+            width: 300px;
+            border-radius: 20px;
+        }
+    button:hover{background:#ff507f;}
+    
+    /* Estilos para el mapa */
+    .map-container {
+      display: flex;
+      justify-content: center;
+      margin: 20px 0;
+    }
+    
+    /* Estilos para el canvas */
+    .canvas-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 20px 0;
+    }
+    
+    #canvas {
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+    
+    /* Estilos para el modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(5px);
+    }
+    
+    .modal-content {
+      background: linear-gradient(135deg, var(--card), var(--bg2));
+      margin: 5% auto;
+      padding: 30px;
+      border-radius: 20px;
+      width: 80%;
+      max-width: 800px;
+      box-shadow: 0 0 30px rgba(255, 59, 111, 0.3);
+      position: relative;
+      animation: modalFade 0.3s;
+    }
+    
+    @keyframes modalFade {
+      from {opacity: 0; transform: translateY(-50px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+    
+    .close {
+      color: var(--muted);
+      position: absolute;
+      top: 15px;
+      right: 25px;
+      font-size: 35px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    
+    .close:hover {
+      color: var(--accent);
+    }
+    
+    .modal-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    
+    .modal-img {
+      width: 150px;
+      height: 150px;
+      border-radius: 15px;
+      object-fit: cover;
+      margin-right: 20px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+      background: linear-gradient(135deg, var(--accent), var(--highlight));
+    }
+    
+    .modal-title {
+      color: var(--highlight);
+      font-size: 2.5rem;
+      margin: 0;
+    }
+    
+    .modal-subtitle {
+      color: var(--muted);
+      font-size: 1.2rem;
+      margin: 5px 0;
+    }
+    
+    .modal-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    
+    .info-section {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 15px;
+      border-radius: 10px;
+    }
+    
+    .info-section h3 {
+      color: var(--highlight);
+      margin-top: 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 10px;
+    }
+    
+    .highlight-list {
+      list-style: none;
+      padding: 0;
+    }
+    
+    .highlight-list li {
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    
+    .highlight-list li:last-child {
+      border-bottom: none;
+    }
+    
+    .highlight-list strong {
+      color: var(--highlight);
+    }
+    
+    .edits-container {
+      position: fixed;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      z-index: 100;
+    }
+    
+    .edit-btn {
+      background: var(--accent);
+      border: none;
+      border-radius: 50px;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 0 10px rgba(255, 59, 111, 0.5);
+    }
+    
+    .edit-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 15px rgba(255, 59, 111, 0.8);
+    }
+    
+    .edit-btn i {
+      color: white;
+      font-size: 20px;
+    }
+    
+    .favorite {
+      background: #ffd700 !important;
+    }
+    
+    /* Toast notifications */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--card);
+      color: var(--text);
+      padding: 15px 25px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      z-index: 3000;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+    
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    
+    .card.favorited::after {
+      content: "❤️";
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 20px;
+      background: rgba(0,0,0,0.7);
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    /* Estilos para el modal especial de Stray Kids */
+    .skz-special-modal .modal-content {
+      max-width: 95%;
+      width: 95%;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    
+    .skz-hero-section {
+      text-align: center;
+      margin-bottom: 30px;
+      padding: 20px;
+      background: linear-gradient(135deg, rgba(255,59,111,0.2), rgba(255,180,211,0.1));
+      border-radius: 15px;
+    }
+    
+    .skz-hero-title {
+      font-size: 3.5rem;
+      background: linear-gradient(90deg, #ff3b6f, #ffb4d3, #ffffff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+    
+    .skz-subtitle {
+      font-size: 1.5rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    
+    .skz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .skz-card {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 15px;
+      padding: 20px;
+      transition: transform 0.3s;
+    }
+    
+    .skz-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .skz-video-container {
+      position: relative;
+      width: 100%;
+      height: 0;
+      padding-bottom: 56.25%; /* 16:9 aspect ratio */
+      margin-bottom: 20px;
+    }
+    
+    .skz-video-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+    }
+    
+    /* GALERÍA MEJORADA - Todos los videos del mismo tamaño */
+    .skz-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 15px;
+      margin: 20px 0;
+    }
+    
+    .skz-gallery video {
+      width: 100%;
+      height: 350px;
+      object-fit: cover;
+      border-radius: 10px;
+      transition: transform 0.3s;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      border: 2px solid rgba(255, 59, 111, 0.3);
+    }
+    
+    .skz-gallery video:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 16px rgba(255, 59, 111, 0.4);
+      border-color: var(--accent);
+    }
+    
+    .skz-quote {
+      font-style: italic;
+      font-size: 1.2rem;
+      text-align: center;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+      margin: 20px 0;
+      border-left: 4px solid var(--accent);
+    }
+    
+    .skz-motto {
+      text-align: center;
+      font-weight: bold;
+      font-size: 1.5rem;
+      color: var(--highlight);
+      margin: 20px 0;
+      padding: 15px;
+      background: rgba(255, 59, 111, 0.1);
+      border-radius: 10px;
+    }
+    
+    .skz-timeline {
+      position: relative;
+      padding-left: 30px;
+      margin: 20px 0;
+    }
+    
+    .skz-timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--accent);
+    }
+    
+    .skz-timeline-item {
+      position: relative;
+      margin-bottom: 20px;
+      padding: 15px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+    }
+    
+    .skz-timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -38px;
+      top: 20px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    
+    .skz-member-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 15px;
+      margin: 20px 0;
+    }
+    
+    .skz-member-card {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+      padding: 15px;
+      transition: transform 0.3s;
+    }
+    
+    .skz-member-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .skz-member-img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 10px;
+      border: 2px solid var(--accent);
+    }
+    
+    .skz-discography {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 15px;
+      margin: 20px 0;
+    }
+    
+    .skz-album {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+      padding: 15px;
+      transition: transform 0.3s;
+    }
+    
+    .skz-album:hover {
+      transform: translateY(-5px);
+    }
+    
+    .skz-album-img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    
+    .skz-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin: 20px 0;
+    }
+    
+    .skz-stat-card {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+      padding: 20px;
+    }
+    
+    .skz-stat-number {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: var(--highlight);
+      margin-bottom: 5px;
+    }
+    
+    .skz-stat-label {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    
+    .skz-bibliography {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+      padding: 20px;
+      margin: 20px 0;
+    }
+    
+    .skz-bibliography ul {
+      padding-left: 20px;
+    }
+    
+    .skz-bibliography li {
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- Botones de edits a la izquierda -->
+<div class="edits-container">
+  <button class="edit-btn" title="Editar información" onclick="toggleEditMode()"><i>✏️</i></button>
+  <button class="edit-btn" title="Añadir favoritos" onclick="toggleFavoriteMode()"><i>❤️</i></button>
+  <button class="edit-btn" title="Compartir" onclick="sharePage()"><i>📤</i></button>
+  <button class="edit-btn" title="Configuración" onclick="showSettings()"><i>⚙️</i></button>
+  <!-- NUEVO BOTÓN DE FLECHA HACIA ARRIBA -->
+  <button class="edit-btn" title="Volver arriba" onclick="scrollToTop()"><i>⬆️</i></button>
+</div>
+
+<!-- Modal para mostrar información detallada -->
+<div id="artistModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <div class="modal-header">
+      <img id="modalImg" src="" alt="Artist Image" class="modal-img">
+      <div>
+        <h2 id="modalTitle" class="modal-title">Nombre del Artista</h2>
+        <p id="modalSubtitle" class="modal-subtitle">Información adicional</p>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="info-section">
+        <h3>Información General</h3>
+        <ul class="highlight-list" id="modalInfo">
+          <!-- Información dinámica aquí -->
+        </ul>
+      </div>
+      <div class="info-section">
+        <h3>Datos Destacados</h3>
+        <ul class="highlight-list" id="modalHighlights">
+          <!-- Puntos destacados aquí -->
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal especial para Stray Kids -->
+<div id="skzSpecialModal" class="modal skz-special-modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeSKZModal()">&times;</span>
+    
+    <!-- Hero Section -->
+    <div class="skz-hero-section">
+      <h1 class="skz-hero-title">STRAY KIDS</h1>
+      <p class="skz-subtitle">Los Reyes del K-Pop y de todo el Mundo</p>
+      <p>Grupo masculino surcoreano formado por Christopher Bang en 2017</p>
+    </div>
+    
+    <!-- Estadísticas impresionantes -->
+    <div class="skz-stats">
+      <div class="skz-stat-card">
+        <div class="skz-stat-number">500M+</div>
+        <div class="skz-stat-label">Álbumes Vendidos</div>
+      </div>
+      <div class="skz-stat-card">
+        <div class="skz-stat-number">250+</div>
+        <div class="skz-stat-label">Premios Ganados</div>
+      </div>
+      <div class="skz-stat-card">
+        <div class="skz-stat-number">120B+</div>
+        <div class="skz-stat-label">Streams Globales</div>
+      </div>
+      <div class="skz-stat-card">
+        <div class="skz-stat-number">50+</div>
+        <div class="skz-stat-label">Países Visitados</div>
+      </div>
+    </div>
+    
+    <!-- Lema del grupo -->
+    <div class="skz-motto">
+      "Stray Kids Everywhere all around the WORLD"
+    </div>
+    <center>
+   <img src="Imagenes/kaaarma.jpg" alt="Stray Kids" width="80%">
+    </center>
+    <!-- Grid de contenido -->
+    <div class="skz-grid">
+      <!-- Miembros -->
+      <div class="skz-card">
+        <h3>✨ Miembros</h3>
+        <div class="skz-member-grid">
+          <div class="skz-member-card">
+            <img src="Kpop archivos/lider.webp" alt="Bang Chan" class="skz-member-img">
+            <div>Bang Chan</div>
+            <small>Líder, Vocalista, Rapero, Bailarín, Productor, Compositor, Guionista (3RACHA)</small>
+          </div>
+          <div class="skz-member-card">
+            <img src="Kpop archivos/linito.webp" alt="Lee Know" class="skz-member-img">
+            <div>Lee Know</div>
+            <small>Bailarín Principal, Vocalista, Rapero</small>
+          </div>
+          <div class="skz-member-card">
+            <img src="Kpop archivos/binnie.webp" alt="Changbin" class="skz-member-img">
+            <div>Changbin</div>
+            <small>Rapero Principal, Vocalista, Productor, Compositor (3RACHA)</small>
+          </div>
+          <div class="skz-member-card">
+            <img src="Kpop archivos/jinnie.webp" alt="Hyunjin" class="skz-member-img">
+            <div>Hyunjin</div>
+            <small>Bailarín Principal, Rapero, Vocalista</small>
+          </div>
+          <div class="skz-member-card">
+            <img src="Kpop archivos/hannie.jpg" alt="Han" class="skz-member-img">
+            <div>Han</div>
+            <small>Rapero Principal, Vocalista, Productor (3RACHA)</small>
+          </div>
+          <div class="skz-member-card">
+            <img src="Kpop archivos/lixie.webp" alt="Felix" class="skz-member-img">
+            <div>Felix</div>
+            <small>Bailarín Principal, Rapero, Vocalista</small>
+          </div>
+          <div class="skz-member-card">
+            <img src="Kpop archivos/minnie.webp" alt="Seungmin" class="skz-member-img">
+            <div>Seungmin</div>
+            <small>Vocalista Principal</small>
+          </div>
+          <div class="skz-member-card">
+            <img src="Kpop archivos/innie.jpg" alt="I.N" class="skz-member-img">
+            <div>I.N</div>
+            <small>Vocalista, Maknae</small>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Discografía -->
+      <div class="skz-card">
+        <h3>🎵 Discografía Destacada</h3>
+        <div class="skz-discography">
+          <div class="skz-album">
+            <img src="Kpop archivos/boom.webp" alt="boom" class="skz-album-img">
+            <div>Chk Chk Boom</div>
+            <small>2024 - ATE</small>
+          </div>
+          <div class="skz-album">
+            <img src="Kpop archivos/gm.jpg" alt="godsmenu" class="skz-album-img">
+            <div>God's Menu</div>
+            <small>2020 - Go Live</small>
+          </div>
+          <div class="skz-album">
+            <img src="Kpop archivos/thunderous.webp" alt="Thunderous" class="skz-album-img">
+            <div>Thunderous</div>
+            <small>2021 - Noeasy</small>
+          </div>
+          <div class="skz-album">
+            <img src="Kpop archivos/maniac.jpg" alt="Maniac" class="skz-album-img">
+            <div>Maniac</div>
+            <small>2022 - Oddinary</small>
+          </div>
+          <div class="skz-album">
+            <img src="Kpop archivos/bd.webp" alt="backdoor" class="skz-album-img">
+            <div>Back Door</div>
+            <small>2020 - In Life</small>
+          </div>
+          <div class="skz-album">
+                <img src="Kpop archivos/lalalala.webp" alt="lalalala" class="skz-album-img">
+                <div>LALALALA</div>
+                <small>2023 - RockStar</small>
+            </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Frases icónicas -->
+    <div class="skz-card">
+      <h3>💫 Frases Icónicas</h3>
+       <div class="skz-quote">
+        "Vivir es Increible." - Stray Kids
+      </div>
+      <div class="skz-quote">
+        "No importa lo que digan los demás, nosotros sabemos quiénes somos y qué podemos hacer." - Bang Chan
+      </div>
+      <div class="skz-quote">
+        "El esfuerzo nunca te traiciona." - Lee Know
+      </div>
+      <div class="skz-quote">
+        "Sé fiel a ti mismo y nunca te rindas." - Changbin
+      </div>
+      <div class="skz-quote">
+        "Ámate a ti mismo aunque convivas con la duda; cada vez que cantas la verdad, alguien se siente menos solo." - Hyunjin
+      </div>
+      <div class="skz-quote">
+        "No dejes de luchar; cuando pase el tiempo te darás cuenta de lo lejos que has llegado." - HAN
+      </div>
+      <div class="skz-quote">
+        "Tú eres tu propia confianza; tienes que aprender a amarte más." - Felix
+      </div>
+      <div class="skz-quote">
+        "No dejes de luchar; cuando pase el tiempo te darás cuenta de lo lejos que has llegado." - Seungmin
+      </div>
+      <div class="skz-quote">
+        "Crecer es difícil, pero cada paso te hace real; sigue adelante." - I.N
+      </div>
+    </div>
+    
+    <!-- Línea de tiempo -->
+    <div class="skz-card">
+      <h3>📅 Línea de Tiempo</h3>
+      <div class="skz-timeline">
+        <div class="skz-timeline-item">
+          <strong>2017</strong> - Formación a través del reality show "Stray Kids"
+        </div>
+        <div class="skz-timeline-item">
+          <strong>2018</strong> - Debut oficial con "District 9"
+        </div>
+        <div class="skz-timeline-item">
+          <strong>2019</strong> - Primer concierto mundial "District 9: Unlock"
+        </div>
+        <div class="skz-timeline-item">
+          <strong>2020</strong> - "God's Menu" se convierte en viral
+        </div>
+        <div class="skz-timeline-item">
+          <strong>2021</strong> - Primer álbum de estudio "NOEASY"
+        </div>
+        <div class="skz-timeline-item">
+          <strong>2022</strong> - Gira mundial "Maniac" y colaboración con Charlie Puth
+        </div>
+        <div class="skz-timeline-item">
+          <strong>2023</strong> - Récord de ventas con "5-STAR"
+        </div>
+        <div class="skz-timeline-item">
+          <strong>2024</strong> - Headliners en Lollapalooza y nuevos récords
+        </div>
+      </div>
+    </div>
+    
+    <!-- Galería de videos MEJORADA - Todos del mismo tamaño -->
+    <div class="skz-card">
+      <h3>📸 Galería de Edits</h3>
+      <div class="skz-gallery">
+        <video width="200" height="350" controls>
+            <source src="Kpop archivos/0t8edit.mp4">
+        </video>
+         <video width="200" height="350" controls>
+            <source src="Kpop archivos/editchan.mp4">
+        </video>
+        <video width="200" height="350" controls>
+            <source src="Kpop archivos/editlinito.mp4">
+        </video>
+        <video width="200" height="350" controls>
+            <source src="Kpop archivos/editbinnie.mp4">
+        </video>
+         <video width="200" height="350" controls>
+            <source src="Kpop archivos/editjinnie.mp4">
+        </video>
+         <video width="200" height="350" controls>
+            <source src="Kpop archivos/edithannie.mp4">
+        </video>
+         <video width="200" height="350" controls>
+            <source src="Kpop archivos/editlixie.mp4">
+        </video>
+        <video width="200" height="350" controls>
+            <source src="Kpop archivos/editminnie.mp4">
+        </video>
+        <video width="200" height="350" controls>
+            <source src="Kpop archivos/editinnie.mp4">
+        </video>
+        <video width="200" height="350" controls>
+            <source src="Kpop archivos/skzedit.mp4">
+        </video>
+        <video width="200" height="350" controls>
+            <source src="Kpop archivos/skzeditot8cowboys.mp4">
+        </video>
+        <video width="200" height="350" controls>
+            <source src="Kpop archivos/skzeditdoit.mp4">
+        </video>
+        <video width="200" height="350" controls>
+            <source src="Kpop archivos/edithop.mp4">
+        </video>
+         <video width="200" height="350" controls>
+            <source src="Kpop archivos/skzeditkarma.mp4">
+        </video>
+          <video width="200" height="350" controls>
+            <source src="Kpop archivos/skzedithollow.mp4">
+        </video>
+        <video width="200" height="350" controls>
+            <source src="Kpop archivos/skzeditbleep.mp4">
+        </video>
+          <video width="200" height="350" controls>
+            <source src="Kpop archivos/skzeditdominate.mp4">
+        </video>
+        <video width="200" height="350" controls>
+            <source src="Kpop archivos/skzeditate.mp4">
+        </video>
+          <video width="200" height="350" controls>
+            <source src="Kpop archivos/skeditatee.mp4">
+        </video>
+        <video width="200" height="350" controls>
+            <source src="Kpop archivos/skzeditgolive.mp4">
+        </video>
+          <video width="200" height="350" controls>
+            <source src="Kpop archivos/skzeditlalala.mp4">
+        </video>
+      </div>
+    </div>
+    
+    <!-- Unidad de producción -->
+    <div class="skz-card">
+      <h3>🎹 3RACHA - Unidad de Producción</h3>
+      <p>Bang Chan (CB97), Changbin (SpearB) y Han (J.One) forman la unidad de producción 3RACHA, responsables de la mayoría de las composiciones del grupo.</p>
+      <ul>
+        <li>Más de 250 canciones registradas en KOMCA</li>
+        <li>Autoproducción completa desde pre-debut</li>
+        <li>Estilo único que combina hip-hop, EDM y rock</li>
+      </ul>
+    </div>
+    
+    <!-- Logros -->
+    <div class="skz-card">
+      <h3>🏆 Logros Destacados</h3>
+      <ul>
+        <li>Primer artista de JYP en superar 500 millones de ventas con un álbum</li>
+        <li>Récord Guinness por "Most viewed K-pop music video on YouTube in 24 hours"</li>
+        <li>Más de 10 canciones con 300+ millones de streams en Spotify</li>
+        <li>Artistas más jóvenes en encabezar el Billboard 200</li>
+        <li>Premio "Artist of the Year" en MAMA 2022</li>
+        <li>Best Artist Award (Boy Group) / Bonsang / Popularity Award / K World Class Award</li>
+        <li>Music Video of the Year (Asia) / Best 3 Albums (Asia)</li>
+        <li>Favorite Music Group</li>
+        <li>Daesang – Stage of the Year</li>
+        <li>Grand Prize</li>
+        <li>Nickelodeon Kids' Choice Awards</li>
+        <li>Asia Star Entertainer Awards</li>
+      </ul>
+    </div>
+    
+    <!-- Bibliografía -->
+    <div class="skz-bibliography">
+      <h3>📚 Bibliografía y Referencias</h3>
+      <ul>
+        <li>"The Sound of 3RACHA: Stray Kids' Musical Evolution" - K-Pop Quarterly, 2023</li>
+        <li>"Step Out: The Stray Kids Phenomenon" - Music Insight Magazine</li>
+        <li>"From Survival Show to World Domination" - Billboard Korea</li>
+        <li>"Stray Kids: Breaking Barriers in Global Music" - Rolling Stone</li>
+        <li>"The 3RACHA Production Style Analysis" - Music Theory Journal</li>
+      </ul>
+    </div>
+    
+    <!-- Video adicional -->
+    <div class="skz-video-container">
+      <iframe width="100%" height="400" src="https://www.youtube.com/embed/TQTlCHxyuu8?si=GOEh_h5WaTaLEoWm" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- Toast notifications -->
+<div id="toast" class="toast"></div>
+
+<header>
+  <h2>🎶 K-Pop Universe</h2>
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#historia">Historia</a>
+    <a href="#empresas">Empresas</a>
+    <a href="#straykids">Stray Kids</a>
+    <a href="#grupos">Grupos</a>
+    <a href="#canciones">Discografias</a>
+    <a href="#solistas">Solistas</a>
+    <a href="#mapa">Mapa</a>
+    <a href="#form">Contacto</a>
+    <a href="#dibujar">Dibujar</a>
+  </nav>
+</header>
+
+<!-- === INTRODUCCIÓN GENERAL AL KPOP === -->
+<section id="inicio">
+  <h1>🌟 Bienvenido al Universo del K-Pop 🌟</h1>
+  <p style="text-align:center;max-width:800px;margin:auto;">
+    El <strong>K-Pop</strong> (abreviatura de <em>Korean Pop</em>) es un fenómeno musical global que combina música, coreografía, moda y cultura visual.
+    Desde su nacimiento en los 90 s hasta dominar los escenarios del mundo, el K-Pop ha redefinido el entretenimiento moderno.
+  </p>
+  <center>
+    <img src="Kpop archivos/lovekpop.png" alt="K-Pop General" style="border-radius:18px;margin-top:20px;">
+  </center>
+</section>
+
+<!-- === HISTORIA DEL KPOP === -->
+<section id="historia">
+  <h2>🕰️ Historia del K-Pop</h2>
+  <article style="max-width:800px;margin:auto;">
+    <p>El K-Pop moderno comenzó en los años 90 con grupos como <strong>Seo Taiji and Boys</strong>, que mezclaron sonidos occidentales con letras coreanas.
+       En los 2000, surgieron empresas que impulsaron la expansión global, creando ídolos, coreografías y estilos visuales inconfundibles.</p>
+    <blockquote cite="https://es.wikipedia.org/wiki/K-pop">
+      "El K-Pop no es solo música, es un lenguaje universal de energía, juventud y pasión."
+    </blockquote>
+    <p>En la actualidad, el género abarca múltiples estilos — pop, hip-hop, electrónica, R&B — y su popularidad continúa creciendo con fandoms internacionales y plataformas digitales.</p>
+    <hr>
+    <p class="muted"><time datetime="1992">1992</time> — Inicio moderno del K-Pop  |  <time datetime="2025">2025</time> — K-Pop conquista el mundo 🌍</p>
+  </article>
+</section>
+
+<!-- === LISTA DE EMPRESAS PRINCIPALES === -->
+<section id="empresas">
+  <h2>🏢 Principales Empresas del K-Pop</h2>
+  <table>
+    <thead>
+      <tr><th>Empresa</th><th>Artistas Destacados</th><th>Año Fundación</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>SM Entertainment</td><td>Super Junior, EXO, SHINee, Girls' Generation, Red Velvet, NCT y AESPA</td><td>1989</td></tr>
+      <tr><td>YG Entertainment</td><td>BABYMONSTER, TREASURE, WINNER y BLACKPINK</td><td>1996</td></tr>
+      <tr><td>JYP Entertainment</td><td>Stray Kids, TWICE, ITZY, NMIXX, DAY6, 2PM, Xdinary Heroes, NiziU, NEXZ, Kick Flip y BOY STORY</td><td>1997</td></tr>
+      <tr><td>HYBE Corporation</td><td>TXT, Seventeen, &Team, ENHYPEN, ILLIT y BOYNEXTDOOR</td><td>2005</td></tr>
+      <tr><td>CUBE Entertainment</td><td>(G)I-DLE, Pentagon y LIGHTSUM</td><td>2006</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- === HERO: STRAY KIDS DESTACADOS === -->
+<section id="straykids" class="hero">
+  <div class="hero-content">
+    <h1>STRAY KIDS &#128081</h1>
+    <p>OBVIO los más poderosos del K-Pop. Su energía, estilo y autoproductividad los hacen únicos 💥</p>
+    <p><abbr title="Streaming">🎧</abbr> Escucha sus hits: <code>MANIAC</code>, <code>God's Menu</code> y más.</p>
+    <div>
+      <button onclick="location.href='#form'">Unirme a su fandom</button>
+      <button onclick="openSKZSpecialModal()" style="background: linear-gradient(135deg, #ff3b6f, #ffb4d3);">✨ Ver Info Especial</button>
+    </div>
+  </div>
+  <iframe width="560" height="315" src="https://www.youtube.com/embed/qS7OsvKqojg?si=7yP2NtU5LSs3omIX" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</section>
+
+<!-- === OTROS GRUPOS === -->
+<section id="grupos">
+  <h2>🌈 Otros Grupos del Universo K-Pop</h2>
+  <div class="groups">
+    <div class="card" data-artist="ENHYPEN" data-img="Kpop archivos/enhypen.jpg" data-type="grupo">
+      <h3>ENHYPEN</h3><img src="Kpop archivos/enhypen.jpg" alt="ENHYPEN"><p class="muted">Tienen estilo, pero aún buscan su propio sello.</p>
+    </div>
+    <div class="card" data-artist="ITZY" data-img="Kpop archivos/itzy.webp" data-type="grupo">
+      <h3>ITZY</h3><img src="Kpop archivos/itzy.webp" alt="ITZY"><p class="muted">Llenas de energía y carisma, últimamente exploran nuevos rumbos.</p>
+    </div>
+    <div class="card" data-artist="TWICE" data-img="Kpop archivos/twice.jpg" data-type="grupo">
+      <h3>TWICE</h3><img src="Kpop archivos/twice.jpg" alt="TWICE"><p class="muted">Iconos del pop brillante, siempre constantes en su encanto clásico.</p>
+    </div>
+    <div class="card" data-artist="AESPA" data-img="Kpop archivos/aespa.webp" data-type="grupo">
+      <h3>AESPA</h3><img src="Kpop archivos/aespa.webp" alt="AESPA"><p class="muted">Modernas y visuales, siempre apostando por algo distinto.</p>
+    </div>
+    <div class="card" data-artist="(G)I-DLE" data-img="Kpop archivos/idle.jpg" data-type="grupo">
+      <h3>(G)I-DLE</h3><img src="Kpop archivos/idle.jpg" alt="(G)I-DLE"><p class="muted">Originales y seguras de sí mismas.</p>
+    </div>
+    <div class="card" data-artist="Tomorrow X Together" data-img="Kpop archivos/txt.webp" data-type="grupo">
+      <h3>Tomorrow X Together</h3><img src="Kpop archivos/txt.webp" alt="Tomorrow X Together"><p class="muted">Frescos y conceptuales.</p>
+    </div>
+    <div class="card" data-artist="Nexz" data-img="Kpop archivos/nexz.jpg" data-type="grupo">
+      <h3>Nexz</h3><img src="Kpop archivos/nexz.jpg" alt="Nexz"><p class="muted">Nuevos, pero con energía y ganas de destacar.</p>
+    </div>
+    <div class="card" data-artist="Kickflip" data-img="Kpop archivos/kickflip.webp" data-type="grupo">
+      <h3>Kickflip</h3><img src="Kpop archivos/kickflip.webp" alt="Kickflip"><p class="muted">Jóvenes con potencial, listos para seguir creciendo.</p>
+    </div>
+    <div class="card" data-artist="SAJA BOYS" data-img="Kpop archivos/saja.jpg" data-type="grupo">
+      <h3>SAJA BOYS</h3><img src="Kpop archivos/saja.jpg" alt="SAJA BOYS"><p class="muted">Prometen mucho, siendo solo un grupo animado.</p>
+    </div>
+    <div class="card" data-artist="BIGBANG" data-img="Kpop archivos/bangbang.jpg" data-type="grupo">
+      <h3>BIGBANG</h3><img src="Kpop archivos/bangbang.jpg" alt="BIGBANG"><p class="muted">Leyendas del K-pop, con un estilo único que marcó una era.</p>
+    </div>
+    <div class="card" data-artist="NCT" data-img="Kpop archivos/nct.jpg" data-type="grupo">
+      <h3>NCT</h3><img src="Kpop archivos/nct.jpg" alt="NCT"><p class="muted"> Su concepto de "tener miembros infinitos", no se puede establecer un número definido de integrantes para el grupo en general.</p>
+    </div>
+    <div class="card" data-artist="Super Junior" data-img="Kpop archivos/superjunior.jpg" data-type="grupo">
+      <h3>Super Junior</h3><img src="Kpop archivos/superjunior.jpg" alt="Super Junior"><p class="muted">Chicos con estética Visual-K original de los japoneses.</p>
+    </div>
+    <div class="card" data-artist="X-Dinary Heroes" data-img="Kpop archivos/xdheroes.webp" data-type="grupo">
+      <h3>X-Dinary Heroes</h3><img src="Kpop archivos/xdheroes.webp" alt="X-Dinary Heroes"><p class="muted">Innovadores y con mucha actitud rockera, van encontrando su propio espacio.</p>
+    </div>
+    <div class="card" data-artist="DAY6" data-img="Kpop archivos/day6.jpg" data-type="grupo">
+      <h3>DAY6</h3><img src="Kpop archivos/day6.jpg" alt="DAY6"><p class="muted">Músicos de corazón, con letras que llegan y un sonido muy sincero.</p>
+    </div>
+    <div class="card" data-artist="New Jeans" data-img="Kpop archivos/nj.webp" data-type="grupo">
+      <h3>New Jeans</h3><img src="Kpop archivos/nj.webp" alt="New Jeans"><p class="muted">Tienen un estilo propio, simple pero muy cuidado.</p>
+    </div>
+    <div class="card" data-artist="NMIXX" data-img="Kpop archivos/nmixx.jpg" data-type="grupo">
+      <h3>NMIXX</h3><img src="Kpop archivos/nmixx.jpg" alt="NMIXX"><p class="muted">Voces potentes y mezclas arriesgadas, cada vez más seguras en su estilo.</p>
+    </div>
+    <div class="card" data-artist="NCT U" data-img="Kpop archivos/nct u.webp" data-type="grupo">
+      <h3>NCT U</h3><img src="Kpop archivos/nct u.webp" alt="NCT U"><p class="muted">Tienen buenas ideas y un estilo cambiante.</p>
+    </div>
+    <div class="card" data-artist="Girls' Generation" data-img="Kpop archivos/Girls' Generation.jpeg" data-type="grupo">
+      <h3>Girls' Generation</h3><img src="Kpop archivos/Girls' Generation.jpeg" alt="Girls' Generation"><p class="muted">Clásicas y carismáticas, con un legado que sigue presente sin esfuerzo.</p>
+    </div>
+    <div class="card" data-artist="Seventeen" data-img="Kpop archivos/seventeen.jpg" data-type="grupo">
+      <h3>Seventeen</h3><img src="Kpop archivos/seventeen.jpg" alt="Seventeen"><p class="muted">Coordinados y constantes, siempre entregan algo sólido.</p>
+    </div>
+    <div class="card" data-artist="Lesserafim" data-img="Kpop archivos/lesserafim.jpg" data-type="grupo">
+      <h3>Lesserafim</h3><img src="Kpop archivos/lesserafim.jpg" alt="Lesserafim"><p class="muted">Seguras en el escenario, siguen puliendo su sonido.</p>
+    </div>
+    <div class="card" data-artist="Katseye" data-img="Kpop archivos/katseye.jpg" data-type="grupo">
+      <h3>Katseye</h3><img src="Kpop archivos/katseye.jpg" alt="Katseye"><p class="muted">Nuevas y con estilo propio, van dando sus primeros pasos con confianza.</p>
+    </div>
+    <div class="card" data-artist="ASTRO" data-img="Kpop archivos/astro.jpg" data-type="grupo">
+      <h3>ASTRO</h3><img src="Kpop archivos/astro.jpg" alt="ASTRO"><p class="muted">Carismáticos y agradables, siempre con un aire tranquilo.</p>
+    </div>
+    <div class="card" data-artist="Illit" data-img="Kpop archivos/illit.webp" data-type="grupo">
+      <h3>Illit</h3><img src="Kpop archivos/illit.webp" alt="Illit"><p class="muted">Jóvenes y frescas, todavía definiendo su identidad.</p>
+    </div>
+    <div class="card" data-artist="BOYNEXTDOOR" data-img="Kpop archivos/bndoor.webp" data-type="grupo">
+      <h3>BOYNEXTDOOR</h3><img src="Kpop archivos/bndoor.webp" alt="BOYNEXTDOOR"><p class="muted">Naturales y cercanos, con una vibra relajada que los distingue.</p>
+    </div>
+    <div class="card" data-artist="NiziU" data-img="Kpop archivos/niziiu.jpg" data-type="grupo">
+      <h3>NiziU</h3><img src="Kpop archivos/niziiu.jpg" alt="NiziU"><p class="muted">Alegres y coloridas, siempre transmiten buena energía.</p>
+    </div>
+    <div class="card" data-artist="SHINee" data-img="Kpop archivos/shinee.jpg" data-type="grupo">
+      <h3>SHINee</h3><img src="Kpop archivos/shinee.jpg" alt="SHINee"><p class="muted">Experimentados y únicos, con una trayectoria que se nota en el escenario.</p>
+    </div>
+    <div class="card" data-artist="Red Velvet" data-img="Kpop archivos/redvelvet.jpg" data-type="grupo">
+      <h3>Red Velvet</h3><img src="Kpop archivos/redvelvet.jpg" alt="Red Velvet"><p class="muted">Versátiles y elegantes, con un estilo muy reconocible.</p>
+    </div>
+    <div class="card" data-artist="CORTIS" data-img="Kpop archivos/cortis.webp" data-type="grupo">
+      <h3>CORTIS</h3><img src="Kpop archivos/cortis.webp" alt="CORTIS"><p class="muted">Nuevos y con potencial, aún mostrando de lo que son capaces.</p>
+    </div>
+    <div class="card" data-artist="ATEEZ" data-img="Kpop archivos/ateez.jpg" data-type="grupo">
+      <h3>ATEEZ</h3><img src="Kpop archivos/ateez.jpg" alt="ATEEZ"><p class="muted">Enérgicos y entregados, siempre dan todo en el escenario.</p>
+    </div>
+    <div class="card" data-artist="Fifty Fifty" data-img="Kpop archivos/fiftyf.jpg" data-type="grupo">
+      <h3>Fifty Fifty</h3><img src="Kpop archivos/fiftyf.jpg" alt="Fifty Fifty"><p class="muted">Suaves y melódicas, con un estilo sencillo pero agradable.</p>
+    </div>
+    <div class="card" data-artist="EXO" data-img="Kpop archivos/exo.webp" data-type="grupo">
+      <h3>EXO</h3><img src="Kpop archivos/exo.webp" alt="EXO"><p class="muted">Con trayectoria y talento, mantienen su esencia con el paso del tiempo.</p>
+    </div>
+    <div class="card" data-artist="P1Harmony" data-img="Kpop archivos/piharmony.webp" data-type="grupo">
+      <h3>P1Harmony</h3><img src="Kpop archivos/piharmony.webp" alt="P1Harmony"><p class="muted">Creativos y con buena presencia, siguen ganando su espacio.</p>
+    </div>
+    <div class="card" data-artist="Baby Monster" data-img="Kpop archivos/babym.webp" data-type="grupo">
+      <h3>Baby Monster</h3><img src="Kpop archivos/babym.webp" alt="Baby Monster"><p class="muted">Jóvenes y prometedoras, con potencial para seguir creciendo.</p>
+    </div>
+    <div class="card" data-artist="2PM" data-img="Kpop archivos/2pm.jpg" data-type="grupo">
+      <h3>2PM</h3><img src="Kpop archivos/2pm.jpg" alt="2PM"><p class="muted">Con experiencia y presencia, mantienen su esencia con el tiempo.</p>
+    </div>
+    <div class="card" data-artist="GOT7" data-img="Kpop archivos/got7.jpg" data-type="grupo">
+      <h3>GOT7</h3><img src="Kpop archivos/got7.jpg" alt="GOT7"><p class="muted">Versátiles y cercanos, cada miembro aporta su propio color.</p>
+    </div>
+    <div class="card" data-artist="Monsta X" data-img="Kpop archivos/monstax.jpg" data-type="grupo">
+      <h3>Monsta X</h3><img src="Kpop archivos/monstax.jpg" alt="Monsta X"><p class="muted">Intensos y consistentes, con un estilo fuerte y definido.</p>
+    </div>
+    <div class="card" data-artist="Pentagon" data-img="Kpop archivos/pentagon.webp" data-type="grupo">
+      <h3>Pentagon</h3><img src="Kpop archivos/pentagon.webp" alt="Pentagon"><p class="muted">Creativos y talentosos, con un estilo que se mantiene fiel a ellos.</p>
+    </div>
+    <div class="card" data-artist="MAMAMOO" data-img="Kpop archivos/mamamoo.jpg" data-type="grupo">
+      <h3>MAMAMOO</h3><img src="Kpop archivos/mamamoo.jpg" alt="MAMAMOO"><p class="muted">Con voces potentes y seguras, se distinguen fácilmente.</p>
+    </div>
+    <div class="card" data-artist="STAYC" data-img="Kpop archivos/stayc.jpg" data-type="grupo">
+      <h3>STAYC</h3><img src="Kpop archivos/stayc.jpg" alt="STAYC"><p class="muted">Frescas y carismáticas, siempre transmiten buena energía.</p>
+    </div>
+    <div class="card" data-artist="IVE" data-img="Kpop archivos/ive.jpg" data-type="grupo">
+      <h3>IVE</h3><img src="Kpop archivos/ive.jpg" alt="IVE"><p class="muted">Elegantes y modernas, con una imagen cuidada y consistente.</p>
+    </div>
+  </div>
+</section>
+
+<!-- === TABLA DE CANCIONES === -->
+<section id="canciones">
+  <h2>🎶 Canciones</h2>
+  <table class="tabla">
+    <caption>Discografía Reciente</caption>
+    <tr>
+      <th>Nombre</th>
+      <th>Grupo</th>
+      <th>Imagen</th>
+    </tr>
+    <tr>
+      <td>CEREMONY</td>
+      <td>Stray Kids</td>
+      <td>
+        <a href="https://youtu.be/P7vBoGWoReg"><img src="Kpop archivos/ceremony.jpg" class="tablaimg" alt="CEREMONY"></a>
+      </td>
+    </tr>
+    <tr>
+      <td>Outside</td>
+      <td>Enhypen</td>
+      <td>
+        <a href="https://youtu.be/uHG-2mCfyT4?si=-RptrX1qhSLqH2tV"><img src="Kpop archivos/enoutside.webp" class="tablaimg" alt="Outside"></a>
+      </td>
+    </tr>
+    <tr>
+      <td>Girls Will Be Girls</td>
+      <td>Itzy</td>
+      <td>
+        <a href="https://youtu.be/1KhOhW_O8-k?si=NdpQp0ecZDIqzKn_"><img src="Kpop archivos/itzygirls.jpg" class="tablaimg" alt="Girls Will Be Girls"></a>
+      </td>
+    </tr>
+    <tr>
+      <td>This is For</td>
+      <td>Twice</td>
+      <td>
+        <a href="https://youtu.be/eHHQaoEW30Q?si=K1TTr4bw64OPR0G_"><img src="Kpop archivos/twicethisisfor.jpg" class="tablaimg" alt="This is For"></a>
+      </td>
+    </tr>
+    <tr>
+      <td>Rich Man</td>
+      <td>Aespa</td>
+      <td>
+        <a href="https://youtu.be/5oQVTnq-UKk?si=_dgy5HcKHGt5VFsD"><img src="Kpop archivos/aesparichman.jpg" class="tablaimg" alt="Rich Man"></a>
+      </td>
+    </tr>
+    <tr>
+      <td>Where Do We Go</td>
+      <td>(G)I-DLE</td>
+      <td>
+        <a href="https://youtu.be/DcxiggTs_q4?si=IhFHbGbHrBH40it_"><img src="Kpop archivos/idlew.webp" class="tablaimg" alt="Where Do We Go"></a>
+      </td>
+    </tr>
+    <tr>
+      <td>Can't Stop</td>
+      <td>Tomorrow X Together</td>
+      <td>
+        <a href="https://youtu.be/Wi12FNrjnLg?si=-kU3tV4J38wZ8KKg"><img src="Kpop archivos/txtcs.webp" class="tablaimg" alt="Can't Stop"></a>
+      </td>
+    </tr>
+    <tr>
+      <td>I'm Him</td>
+      <td>Nexz</td>
+      <td>
+        <a href="https://youtu.be/YuE7RkeiORc?si=K34xpGP_HptjMYR4"><img src="Kpop archivos/nexzimhim.webp" class="tablaimg" alt="I'm Him"></a>
+      </td>
+    </tr>
+    <tr>
+      <td>Umm Great</td>
+      <td>Kickflip</td>
+      <td>
+        <a href="https://youtu.be/L__ITOj-g8E?si=jCDcJNjnZjvGhjYd"><img src="Kpop archivos/kfummg.jpg" class="tablaimg" alt="Umm Great"></a>
+      </td>
+    </tr>
+    <tr>
+      <td>Your Idol</td>
+      <td>Saja Boys</td>
+      <td>
+        <a href="https://youtu.be/2FS3JAPTKXs?si=-RA08BvvQt9uchCD"><img src="Kpop archivos/youridol.jpg" class="tablaimg" alt="Your Idol"></a>
+      </td>
+    </tr>
+    <tr>
+      <td>BANG BANG BANG</td>
+      <td>BIGBANG</td>
+      <td>
+        <a href="https://youtu.be/2ips2mM7Zqw?si=DdeIbYcBzl3osy82"><img src="Kpop archivos/bb.png" class="tablaimg" alt="BANG BANG BANG"></a>
+      </td>
+    </tr>
+    <tr>
+      <td>Fact Check</td>
+      <td>NCT</td>
+      <td>
+        <a href="https://youtu.be/vGuJuW0bDWA?si=QFQAw6XsQ22jMNqn"><img src="Kpop archivos/nctfc.webp" class="tablaimg" alt="Fact Check"></a>
+      </td>
+    </tr>
+    <tr>
+      <td>Express Mode</td>
+      <td>Super Junior</td>
+      <td>
+        <a href="https://youtu.be/pykdDgWX7-M?si=ukensOUdJFDfmYLa"><img src="Kpop archivos/sjem.webp" class="tablaimg" alt="Express Mode"></a>
+      </td>
+    </tr>
+    <tr>
+      <td>My Sweet Mysery</td>
+      <td>X-Dinary Heroes</td>
+      <td>
+        <a href="https://youtu.be/y9siAY03BCQ?si=v2QYRefbs_x_ra4Z"><img src="Kpop archivos/xdhmsm.jpg" class="tablaimg" alt="My Sweet Mysery"></a>
+      </td>
+    </tr>
+    <tr>
+      <td>Shoot Me</td>
+      <td>Day6</td>
+      <td>
+        <a href="https://youtu.be/g2X2LdJAIpU?si=__oWi4svK_E5dgSy"><img src="Kpop archivos/day6shootme.webp" class="tablaimg" alt="Shoot Me"></a>
+      </td>
+    </tr>
+    <tr>
+      <td>OMG</td>
+      <td>New Jeans</td>
+      <td>
+        <a href="https://youtu.be/sVTy_wmn5SU?si=nJTJhk4TegToKSc1"><img src="Kpop archivos/njomg.jpg" class="tablaimg" alt="OMG"></a>
+      </td>
+    </tr>
+  </table>
+</section>
+
+<!-- === SOLISTAS === -->
+<section id="solistas">
+  <h2>🌈 Solistas del Universo K-Pop</h2>
+  <div class="groups">
+    <div class="card" data-artist="Jun K" data-img="Kpop archivos/junk.webp" data-type="solista">
+      <h3>Jun K</h3><img src="Kpop archivos/junk.webp" alt="Jun K"><p class="muted">Talentoso y dedicado, destaca por su voz y composición.</p>
+    </div>
+    <div class="card" data-artist="Hannah Bahng" data-img="Kpop archivos/channiesister.jpg" data-type="solista">
+      <h3>Hannah Bahng</h3><img src="Kpop archivos/channiesister.jpg" alt="Hannah Bahng"><p class="muted">Joven y creativa, con un estilo tranquilo y auténtico.</p>
+    </div>
+    <div class="card" data-artist="J.Y Park" data-img="Kpop archivos/papijyp.png" data-type="solista">
+      <h3>J.Y Park</h3><img src="Kpop archivos/papijyp.png" alt="J.Y Park"><p class="muted">Figura clave en la industria, con mucha experiencia detrás.</p>
+    </div>
+    <div class="card" data-artist="BoA" data-img="Kpop archivos/boa.webp" data-type="solista">
+      <h3>BoA</h3><img src="Kpop archivos/boa.webp" alt="BoA"><p class="muted">Pionera del K-pop, siempre profesional y constante.</p>
+    </div>
+    <div class="card" data-artist="Jackson Wang" data-img="Kpop archivos/jackson.webp" data-type="solista">
+      <h3>Jackson Wang</h3><img src="Kpop archivos/jackson.webp" alt="Jackson Wang"><p class="muted">Carismático y versátil, combina música y presencia con naturalidad.</p>
+    </div>
+    <div class="card" data-artist="G-Dragon" data-img="Kpop archivos/gdragon.webp" data-type="solista">
+      <h3>G-Dragon</h3><img src="Kpop archivos/gdragon.webp" alt="G-Dragon"><p class="muted">Ícono del estilo y la innovación, con sello propio.</p>
+    </div>
+    <div class="card" data-artist="Bam Bam" data-img="Kpop archivos/bambam.jpg" data-type="solista">
+      <h3>Bam Bam</h3><img src="Kpop archivos/bambam.jpg" alt="Bam Bam"><p class="muted">Divertido y cercano, con buena conexión con el público.</p>
+    </div>
+    <div class="card" data-artist="T.O.P" data-img="Kpop archivos/top.webp" data-type="solista">
+      <h3>T.O.P</h3><img src="Kpop archivos/top.webp" alt="T.O.P"><p class="muted">Artístico y reservado, con un aire único en todo lo que hace.</p>
+    </div>
+    <div class="card" data-artist="Ski-Hy" data-img="Kpop archivos/skyhi.webp" data-type="solista">
+      <h3>Ski-Hy</h3><img src="Kpop archivos/skyhi.webp" alt="Ski-Hy"><p class="muted">Fresco y con estilo propio, todavía dejando su huella.</p>
+    </div>
+    <div class="card" data-artist="Milli" data-img="Kpop archivos/milli.webp" data-type="solista">
+      <h3>Milli</h3><img src="Kpop archivos/milli.webp" alt="Milli"><p class="muted">Creativa y con flow, destaca por su personalidad auténtica.</p>
+    </div>
+    <div class="card" data-artist="TABLO" data-img="Kpop archivos/tablo.webp" data-type="solista">
+      <h3>TABLO</h3><img src="Kpop archivos/tablo.webp" alt="TABLO"><p class="muted">Talentoso y reflexivo, con letras profundas y estilo propio en cada proyecto.</p>
+    </div>
+    <div class="card" data-artist="Kim Chang-Wan" data-img="Kpop archivos/kimchang.webp" data-type="solista">
+      <h3>Kim Chang-Wan</h3><img src="Kpop archivos/kimchang.webp" alt="Kim Chang-Wan"><p class="muted">Experimentado y sólido, con mucha trayectoria musical.</p>
+    </div>
+    <div class="card" data-artist="Kim Jennie" data-img="Kpop archivos/jennie.jpg" data-type="solista">
+      <h3>Kim Jennie</h3><img src="Kpop archivos/jennie.jpg" alt="Kim Jennie"><p class="muted">Con estilo propio y segura, una presencia conocida en la escena.</p>
+    </div>
+    <div class="card" data-artist="LA. Lisa" data-img="Kpop archivos/lisa.webp" data-type="solista">
+      <h3>LA. Lisa</h3><img src="Kpop archivos/lisa.webp" alt="LA. Lisa"><p class="muted">Impactante y carismática, con momentos que llaman la atención.</p>
+    </div>
+    <div class="card" data-artist="Rosé" data-img="Kpop archivos/rose.jpg" data-type="solista">
+      <h3>Rosé</h3><img src="Kpop archivos/rose.jpg" alt="Rosé"><p class="muted">Voz distintiva y agradable, con un estilo personal reconocible.</p>
+    </div>
+    <div class="card" data-artist="Kim Jisoo" data-img="Kpop archivos/jisoo.webp" data-type="solista">
+      <h3>Kim Jisoo</h3><img src="Kpop archivos/jisoo.webp" alt="Kim Jisoo"><p class="muted">Elegante y consistente, mostrando su lado artístico poco a poco.</p>
+    </div>
+  </div>
+</section>
+
+<!-- === MAPA INTERACTIVO === -->
+<section id="mapa">
+  <h2>🌏 Mapa Interactivo del K-Pop</h2>
+  <div class="map-container">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6635402.643655743!2d122.58218975551652!3d35.70302771312787!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x356455ebcb11ba9b%3A0x91249b00ba88db4b!2sCorea%20del%20Sur!5e0!3m2!1ses-419!2smx!4v1760834334188!5m2!1ses-419!2smx" width="900" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+</section>
+
+<!-- === FORMULARIO DE CONTACTO === -->
+<section id="form">
+  <h2>💌 Únete al Fandom</h2>
+  <form action="#" method="post" style="max-width:600px;margin:auto;background:var(--card);padding:20px;border-radius:14px;">
+    <fieldset>
+      <legend>Tu Fan-Pick</legend>
+      <label>Nombre:</label><br>
+      <input type="text" name="nombre" placeholder="Tu nombre" style="width:100%;padding:8px;border-radius:6px;margin-bottom:10px;">
+      <label>Grupo favorito:</label><br>
+      <select name="grupo" style="width:100%;padding:8px;border-radius:6px;margin-bottom:10px;">
+        <option>STRAY KIDS</option>
+        <option>ENHYPEN</option>
+        <option>ITZY</option>
+        <option>TWICE</option>
+        <option>AESPA</option>
+        <option>SAJA BOYS</option>
+        <option>NEXZ</option>
+        <option>BIGBANG</option>
+        <option>KICKFLIP</option>
+        <option>NCT</option>
+        <option>SUPER JUNIOR</option>
+      </select>
+      <label>Mensaje:</label>
+      <br>
+      <textarea name="mensaje" rows="3" style="width:100%;padding:8px;border-radius:6px;"></textarea><br><br>
+      <button type="submit">Enviar 💫</button>
+    </fieldset>
+  </form>
+</section>
+
+<!-- === CANVAS === -->
+<section id="dibujar">
+  <h2>&#9997 Plasma tus Ideas</h2>
+  <div class="canvas-container">
+    <canvas id="canvas" width="550" height="550"></canvas>
+    <button onclick="limpiar()">Borrar todo</button>
+  </div>
+</section>
+
+<footer>
+  <address>Contacto de ejemplo: <a href="mailto:kpop@universe.com" style="color:var(--highlight);">kpop@universe.com</a></address>
+  <p>© 2025 K-Pop Universe 💖 || HG </p>
+</footer>
+
+<script>
+  // NUEVA FUNCIÓN PARA VOLVER ARRIBA
+  function scrollToTop() {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  }
+
+  // Funciones para el modal especial de Stray Kids
+  function openSKZSpecialModal() {
+    document.getElementById('skzSpecialModal').style.display = 'block';
+  }
+  
+  function closeSKZModal() {
+    document.getElementById('skzSpecialModal').style.display = 'none';
+  }
+  
+  // Cerrar modal al hacer clic fuera
+  window.onclick = function(event) {
+    const modal = document.getElementById('artistModal');
+    const skzModal = document.getElementById('skzSpecialModal');
+    if (event.target == modal) {
+      modal.style.display = "none";
+    }
+    if (event.target == skzModal) {
+      skzModal.style.display = "none";
+    }
+  };
+
+  const artistData = {
+    "ENHYPEN": {
+      name: "ENHYPEN",
+      type: "Grupo",
+      debut: "2020",
+      company: "HYBE",
+      members: ["Heeseung", "Jay", "Jake", "Sunghoon", "Sunoo", "Jungwon", "Ni-ki"],
+      img: "Kpop archivos/logoen.webp",
+      info: [
+        "Debut: 30 de noviembre de 2020",
+        "Empresa: BELIFT LAB (joint venture entre HYBE y CJ ENM)",
+        "Formado a través del programa de supervivencia 'I-LAND'",
+        "Fandom: ENGENE"
+      ],
+      highlights: [
+        "Su nombre significa 'conexión' o 'enlace'",
+        "Ganaron el premio Rookie del Año en los MAMA 2020",
+        "Tienen un concepto basado en vampiros y mitología",
+        "Álbum debut: 'BORDER : DAY ONE'"
+      ]
+    },
+    "ITZY": {
+      name: "ITZY",
+      type: "Grupo",
+      debut: "2019",
+      company: "JYP Entertainment",
+      members: ["Yeji", "Lia", "Ryujin", "Chaeryeong", "Yuna"],
+      img: "Kpop archivos/logoitzy.jpg",
+      info: [
+        "Debut: 12 de febrero de 2019",
+        "Empresa: JYP Entertainment",
+        "Significado del nombre: 'Lo tienen todo'",
+        "Fandom: MIDZY"
+      ],
+      highlights: [
+        "Ganaron su primer premio en un programa musical 9 días después de debutar",
+        "Conocidas por su concepto 'self-love' y empoderamiento femenino",
+        "Canción debut: 'DALLA DALLA'",
+        "Primer grupo femenino de JYP en debutar después de TWICE"
+      ]
+    },
+     "TWICE": {
+      name: "TWICE",
+      type: "Grupo",
+      debut: "2015",
+      company: "JYP Entertainment",
+      members: ["Nayeon", "Jeongyeon", "Momo", "Sana", "Jihyo", "Mina", "Dahyun", "Chaeyoung", "Tzuyu"],
+      img: "Kpop archivos/logotwice.webp",
+      info: [
+        "Debut: 20 de octubre de 2015",
+        "Empresa: JYP Entertainment",
+        "Formadas a través del programa 'SIXTEEN'",
+        "Fandom: ONCE"
+      ],
+      highlights: [
+        "Grupo con más ventas físicas entre grupos femeninos en Corea del Sur",
+        "Conocidas por sus coreografías sincronizadas y canciones pegadizas",
+        "Canción debut: 'Like OOH-AHH'",
+        "Tienen miembros de Corea, Japón y Taiwán"
+      ]
+    },
+    "AESPA": {
+      name: "AESPA",
+      type: "Grupo",
+      debut: "2020",
+      company: "SM Entertainment",
+      members: ["Karina", "Giselle", "Winter", "Ningning"],
+      img: "Kpop archivos/logoespa.jpg",
+      info: [
+        "Debut: 17 de noviembre de 2020",
+        "Empresa: SM Entertainment",
+        "Significado del nombre: 'Avatar X Experience' + 'Aspect'",
+        "Fandom: MY"
+      ],
+      highlights: [
+        "Primer grupo femenino de SM después de 6 años",
+        "Concepto único con avatares digitales (æ)",
+        "Canción debut: 'Black Mamba'",
+        "Récord de vistas más rápido en YouTube para un grupo debutante"
+      ]
+    },
+    "(G)I-DLE": {
+      name: "(G)I-DLE",
+      type: "Grupo",
+      debut: "2018",
+      company: "CUBE Entertainment",
+      members: ["Miyeon", "Minnie", "Soyeon", "Yuqi", "Shuhua"],
+      img: "Kpop archivos/logoidle.jpg",
+      info: [
+        "Debut: 2 de mayo de 2018",
+        "Empresa: CUBE Entertainment",
+        "Significado del nombre: 'I-DLE' significa individualidad",
+        "Fandom: NEVERLAND"
+      ],
+      highlights: [
+        "Conocidas por su autoproducción, especialmente Soyeon",
+        "Ganaron su primer premio en 20 días tras debutar",
+        "Concepto: 'I-DLE' significa 'niñas' en coreano",
+        "Canción debut: 'LATATA'"
+      ]
+    },
+    "Tomorrow X Together": {
+      name: "Tomorrow X Together",
+      type: "Grupo",
+      debut: "2019",
+      company: "HYBE Corporation",
+      members: ["Soobin", "Yeonjun", "Beomgyu", "Taehyun", "Huening Kai"],
+      img: "Kpop archivos/logotxt.webp",
+      info: [
+        "Debut: 4 de marzo de 2019",
+        "Empresa: HYBE Corporation",
+        "Significado: 'Juntos mañana'",
+        "Fandom: MOA"
+      ],
+      highlights: [
+        "Primer grupo masculino de Big Hit después de BTS",
+        "Ganaron 5 premios rookie en su año de debut",
+        "Concepto: 'Los chicos que rompen el crecimiento'",
+        "Canción debut: 'CROWN'"
+      ]
+    },
+    "Nexz": {
+      name: "NEXZ",
+      type: "Grupo",
+      debut: "2024",
+      company: "JYP Entertainment",
+      members: ["Yuki", "Tomoya", "Haru", "Sora", "Seita", "Yuu", "Ken"],
+      img: "Kpop archivos/logonexz.webp",
+      info: [
+        "Debut: 2024",
+        "Empresa: JYP Entertainment",
+        "Formado a través del programa 'Nizi Project'",
+        "Fandom: Por definir"
+      ],
+      highlights: [
+        "Grupo masculino japonés formado por JYP",
+        "Predecesor: NiziU (grupo femenino)",
+        "Miembros seleccionados entre miles de aspirantes",
+        "Enfoque en el mercado japonés"
+      ]
+    },
+    "Kickflip": {
+      name: "KICKFLIP",
+      type: "Grupo",
+      debut: "2024",
+      company: "JYP Entertainment",
+      members: ["Kyehoon, Amaru, Donghwa, Juwang, Minje, Keiju, Donghyeon"],
+      img: "Kpop archivos/logokickflip.webp",
+      info: [
+        "Debut: 2023 (previsto)",
+        "Empresa: JYP Entertainment",
+        "Grupo de chicos de próxima generación",
+        "Fandom: Por definir"
+      ],
+      highlights: [
+        "Nuevo grupo masculino en formación por JYP",
+        "Nombre relacionado con deportes extremos/skate",
+        "Se espera que tengan un concepto fresco y juvenil",
+        "Parte de la nueva generación de JYP"
+      ]
+    },
+    "SAJA BOYS": {
+      name: "SAJA BOYS",
+      type: "Grupo",
+      debut: "2023",
+      company: "Independiente",
+      members: ["Jinu, Abby, Baby, Mystery, Romance"],
+      img: "Kpop archivos/lgsajaboys.jpg",
+      info: [
+        "Debut: 2025",
+        "Empresa: Proyecto independiente",
+        "Grupo animado/virtual",
+        "Fandom: SAJA LOVERS"
+      ],
+      highlights: [
+        "Primer grupo animado de K-pop",
+        "Combinan música con animación 2D/3D",
+        "Concepto único en la industria",
+        "Enfoque en contenido digital y redes sociales"
+      ]
+    },
+    "BIGBANG": {
+      name: "BIGBANG",
+      type: "Grupo",
+      debut: "2006",
+      company: "YG Entertainment",
+      members: ["G-Dragon", "T.O.P", "Taeyang", "Daesung"],
+      img: "Kpop archivos/lgbigbng.webp",
+      info: [
+        "Debut: 19 de agosto de 2006",
+        "Empresa: YG Entertainment",
+        "Uno de los grupos más influyentes del K-pop",
+        "Fandom: VIP"
+      ],
+      highlights: [
+        "Pioneros del hip-hop en el K-pop mainstream",
+        "Ganadores de múltiples 'Canción del Año'",
+        "Influencia global en moda y cultura",
+        "Canción debut: 'La La La'"
+      ]
+    },
+    "NCT": {
+      name: "NCT",
+      type: "Grupo",
+      debut: "2016",
+      company: "SM Entertainment",
+      members: ["Sistema rotativo con +20 miembros"],
+      img: "Kpop archivos/lgnct.jpg",
+      info: [
+        "Debut: 9 de abril de 2016",
+        "Empresa: SM Entertainment",
+        "Concepto: 'Neo Culture Technology'",
+        "Fandom: NCTzen"
+      ],
+      highlights: [
+        "Concepto único de grupo con miembros ilimitados",
+        "Subunidades: NCT U, NCT 127, NCT Dream, WayV",
+        "Miembros de múltiples nacionalidades",
+        "Canción debut: 'The 7th Sense' (NCT U)"
+      ]
+    },
+    "Super Junior": {
+      name: "Super Junior",
+      type: "Grupo",
+      debut: "2005",
+      company: "SM Entertainment",
+      members: ["Leeteuk", "Heechul", "Yesung", "Shindong", "Eunhyuk", "Donghae", "Siwon", "Ryeowook", "Kyuhyun"],
+      img: "Kpop archivos/lgsuperjunior.jpg",
+      info: [
+        "Debut: 6 de noviembre de 2005",
+        "Empresa: SM Entertainment",
+        "Uno de los grupos más longevos del K-pop",
+        "Fandom: ELF"
+      ],
+      highlights: [
+        "Pioneros del Hallyu Wave",
+        "Subunidades: Super Junior-K.R.Y, Super Junior-T, etc.",
+        "Récord de conciertos en América Latina",
+        "Canción debut: 'Twins (Knock Out)'"
+      ]
+    },
+    "X-Dinary Heroes": {
+      name: "X-DINARY HEROES",
+      type: "Grupo",
+      debut: "2021",
+      company: "JYP Entertainment",
+      members: ["Jungsu", "Gaon", "O.de", "Jun Han", "Jooyeon", "Gunil"],
+      img: "Logos kpop/xdinaryheroes.jpg",
+      info: [
+        "Debut: 6 de diciembre de 2021",
+        "Empresa: JYP Entertainment",
+        "Primera banda de rock de JYP",
+        "Fandom: VILLAINS"
+      ],
+      highlights: [
+        "Primer grupo de rock de JYP Entertainment",
+        "Todos los miembros tocan instrumentos",
+        "Concepto: 'Héroes ordinarios'",
+        "Canción debut: 'Happy Death Day'"
+      ]
+    },
+    "DAY6": {
+      name: "DAY6",
+      type: "Grupo",
+      debut: "2015",
+      company: "JYP Entertainment",
+      members: ["Sungjin", "Young K", "Wonpil", "Dowoon"],
+      img: "Logos kpop/day6.jpg",
+      info: [
+        "Debut: 7 de septiembre de 2015",
+        "Empresa: JYP Entertainment",
+        "Banda de rock/pop",
+        "Fandom: MY DAY"
+      ],
+      highlights: [
+        "Proyecto 'Every DAY6' - lanzaron una canción cada mes en 2017",
+        "Todos los miembros participan en la composición",
+        "Conocidos por sus letras emotivas",
+        "Canción debut: 'Congratulations'"
+      ]
+    },
+    "New Jeans": {
+      name: "New Jeans",
+      type: "Grupo",
+      debut: "2022",
+      company: "ADOR (HYBE)",
+      members: ["Minji", "Hanni", "Danielle", "Haerin", "Hyein"],
+      img: "Logos kpop/newjeans.jpg",
+      info: [
+        "Debut: 1 de agosto de 2022",
+        "Empresa: ADOR (subsidiaria de HYBE)",
+        "Concepto: Fresco y nostálgico",
+        "Fandom: Bunnies"
+      ],
+      highlights: [
+        "Debut sorpresa sin pre-promoción",
+        "Récords en listas nacionales e internacionales",
+        "Estilo Y2K y nostálgico",
+        "Canción debut: 'Attention'"
+      ]
+    },
+    "NMIXX": {
+      name: "NMIXX",
+      type: "Grupo",
+      debut: "2022",
+      company: "JYP Entertainment",
+      members: ["Lily", "Haewon", "Sullyoon", "Bae", "Jiwoo", "Kyujin"],
+      img: "Logos kpop/nmixx.jpg",
+      info: [
+        "Debut: 22 de febrero de 2022",
+        "Empresa: JYP Entertainment",
+        "Concepto: 'MIXX POP' - mezcla de géneros",
+        "Fandom: NSWER"
+      ],
+      highlights: [
+        "Concepto único de mezcla de géneros musicales",
+        "Vocalistas poderosas, especialmente Lily",
+        "Ganaron su primer premio en 9 días",
+        "Canción debut: 'O.O'"
+      ]
+    },
+    "NCT U": {
+      name: "NCT U",
+      type: "Subunidad de NCT",
+      debut: "2016",
+      company: "SM Entertainment",
+      members: ["Combinación rotativa de miembros de NCT"],
+      img: "Logos kpop/nctu.png",
+      info: [
+        "Debut: 9 de abril de 2016",
+        "Empresa: SM Entertainment",
+        "Primera subunidad de NCT",
+        "Fandom: NCTzen"
+      ],
+      highlights: [
+        "Primera subunidad en debutar del sistema NCT",
+        "Miembros cambian según el concepto de cada canción",
+        "Mostró la versatilidad del concepto NCT",
+        "Canción debut: 'The 7th Sense'"
+      ]
+    },
+    "Girls' Generation": {
+      name: "Girls' Generation",
+      type: "Grupo",
+      debut: "2007",
+      company: "SM Entertainment",
+      members: ["Taeyeon", "Sunny", "Tiffany", "Hyoyeon", "Yuri", "Sooyoung", "Yoona", "Seohyun"],
+      img: "Logos kpop/girls generation.webp",
+      info: [
+        "Debut: 5 de agosto de 2007",
+        "Empresa: SM Entertainment",
+        "Conocidas como 'Las diosas del K-pop'",
+        "Fandom: SONE"
+      ],
+      highlights: [
+        "Uno de los grupos femeninos más influyentes",
+        "'Gee' mantuvo el #1 en Music Bank por 9 semanas consecutivas",
+        "Activas en música, actuación y variedades",
+        "Canción debut: 'Into the New World'"
+      ]
+    },
+    "Seventeen": {
+      name: "SEVENTEEN",
+      type: "Grupo",
+      debut: "2015",
+      company: "HYBE Corporation",
+      members: ["S.Coups", "Jeonghan", "Joshua", "Jun", "Hoshi", "Wonwoo", "Woozi", "DK", "Mingyu", "The8", "Seungkwan", "Vernon", "Dino"],
+       img: "Logos kpop/seventeen.png",
+      info: [
+        "Debut: 26 de mayo de 2015",
+        "Empresa: HYBE Corporation",
+        "Autoproducidos - 'Idols que producen'",
+        "Fandom: CARAT"
+      ],
+      highlights: [
+        "Divididos en 3 unidades: Hip-Hop, Vocal, Performance",
+        "Woozi como productor principal del grupo",
+        "Coreografías complejas y sincronizadas",
+        "Canción debut: 'Adore U'"
+      ]
+    },
+    "Lesserafim": {
+      name: "LE SSERAFIM",
+      type: "Grupo",
+      debut: "2022",
+      company: "HYBE Corporation",
+      members: ["Sakura", "Chaewon", "Yunjin", "Kazuha", "Eunchae"],
+      img: "Logos kpop/lesserafim.jpg",
+      info: [
+        "Debut: 2 de mayo de 2022",
+        "Empresa: HYBE Corporation",
+        "Significado: 'IM FEARLESS' al revés",
+        "Fandom: FEARNOT"
+      ],
+      highlights: [
+        "Sakura y Chaewon ex-members de IZ*ONE",
+        "Concepto de 'perfecto pero imperfecto'",
+        "Fuerte enfoque en el performance",
+        "Canción debut: 'FEARLESS'"
+      ]
+    },
+    "Katseye": {
+      name: "KATSEYE",
+      type: "Grupo",
+      debut: "2024",
+      company: "HYBE x Geffen Records",
+      members: ["Daniela, Manon, Sophia, Lara, Megan, Yoonchae"],
+      img: "Logos kpop/katseye.jpg",
+      info: [
+        "Debut: 2024 (previsto)",
+        "Empresa: HYBE x Geffen Records",
+        "Primer grupo global de HYBE",
+        "Fandom: Por definir"
+      ],
+      highlights: [
+        "Formado a través del programa 'The Debut: Dream Academy'",
+        "Enfoque en el mercado global",
+        "Colaboración entre HYBE y Geffen Records",
+        "Miembros multiculturales"
+      ]
+    },
+    "ASTRO": {
+      name: "ASTRO",
+      type: "Grupo",
+      debut: "2016",
+      company: "Fantagio",
+      members: ["MJ", "Jinjin", "Cha Eun-woo", "Moonbin", "Rocky", "Yoon San-ha"],
+      img: "Logos kpop/astro.jpg",
+      info: [
+        "Debut: 23 de febrero de 2016",
+        "Empresa: Fantagio",
+        "Concepto: 'Energía fresca'",
+        "Fandom: AROHA"
+      ],
+      highlights: [
+        "Conocidos por su concepto fresco y juvenil",
+        "Cha Eun-woo es también actor popular",
+        "Subunidad: Moonbin & Sanha",
+        "Canción debut: 'Hide & Seek'"
+      ]
+    },
+    "Illit": {
+      name: "ILLIT",
+      type: "Grupo",
+      debut: "2024",
+      company: "HYBE Corporation",
+      members: ["Yunah, Minju, Moka, Wonhee, Iroha"],
+      img: "Logos kpop/illit.webp",
+      info: [
+        "Debut: 2024 (previsto)",
+        "Empresa: HYBE Corporation",
+        "Nuevo grupo femenino de HYBE",
+        "Fandom: Por definir"
+      ],
+      highlights: [
+        "Formado a través de un programa de supervivencia",
+        "Sucesor de NewJeans en HYBE",
+        "Se espera un concepto único",
+        "Enfoque en el mercado global"
+      ]
+    },
+    "BOYNEXTDOOR": {
+      name: "BOYNEXTDOOR",
+      type: "Grupo",
+      debut: "2023",
+      company: "HYBE Corporation",
+      members: ["Sungho", "Riwoo", "Jaehyun", "Taesan", "Leehan", "Woonhak"],
+      img: "Logos kpop/boynextdoor.webp",
+      info: [
+        "Debut: 30 de mayo de 2023",
+        "Empresa: HYBE Corporation",
+        "Concepto: 'Chicos de al lado'",
+        "Fandom: ONEDOOR"
+      ],
+      highlights: [
+        "Producido por ZICO",
+        "Concepto cercano y relatable",
+        "Estilo musical fresco y juvenil",
+        "Canción debut: 'One and Only'"
+      ]
+    },
+    "NiziU": {
+      name: "NiziU",
+      type: "Grupo",
+      debut: "2020",
+      company: "JYP Entertainment",
+      members: ["Mako", "Rio", "Maya", "Riku", "Ayaka", "Mayuka", "Rima", "Miihi", "Nina"],
+       img: "Logos kpop/niziu.jpg",
+      info: [
+        "Debut: 2 de diciembre de 2020",
+        "Empresa: JYP Entertainment",
+        "Grupo femenino japonés",
+        "Fandom: WithU"
+      ],
+      highlights: [
+        "Formado a través del 'Nizi Project'",
+        "Éxito inmediato en Japón",
+        "Todas las miembros son japonesas",
+        "Canción debut: 'Step and a step'"
+      ]
+    },
+    "SHINee": {
+      name: "SHINee",
+      type: "Grupo",
+      debut: "2008",
+      company: "SM Entertainment",
+      members: ["Onew", "Key", "Minho", "Taemin"],
+      img: "Logos kpop/shinee.jpg",
+      info: [
+        "Debut: 25 de mayo de 2008",
+        "Empresa: SM Entertainment",
+        "Conocidos como 'Príncipes del K-pop'",
+        "Fandom: SHAWOL"
+      ],
+      highlights: [
+        "Influencia en moda y tendencias",
+        "Taemin tiene una exitosa carrera solista",
+        "Conocidos por coreografías innovadoras",
+        "Canción debut: 'Replay'"
+      ]
+    },
+    "Red Velvet": {
+      name: "Red Velvet",
+      type: "Grupo",
+      debut: "2014",
+      company: "SM Entertainment",
+      members: ["Irene", "Seulgi", "Wendy", "Joy", "Yeri"],
+      img: "Logos kpop/redvelvet.jpg",
+      info: [
+        "Debut: 1 de agosto de 2014",
+        "Empresa: SM Entertainment",
+        "Dualidad 'Red' (vibrante) y 'Velvet' (elegante)",
+        "Fandom: REVELUV"
+      ],
+      highlights: [
+        "Concepto dual único en la industria",
+        "Vocalistas poderosas, especialmente Wendy",
+        "Subunidad: Irene & Seulgi",
+        "Canción debut: 'Happiness'"
+      ]
+    },
+    "CORTIS": {
+      name: "CORTIS",
+      type: "Grupo",
+      debut: "2025",
+      company: "Big Hit Music",
+      members: ["James,Juhoon, Martin, Seonghyeon, Keonho"],
+      info: [
+        "Debut: 2025",
+        "Empresa: HYBE || Big Hit Music",
+        "Grupo en desarrollo",
+        "Fandom: Por definir"
+      ],
+      highlights: [
+        "Nuevo grupo en la escena del K-pop",
+        "Enfoque en música de calidad",
+        "Desarrollo orgánico de fandom",
+        "Potencial para crecimiento"
+      ]
+    },
+    "ATEEZ": {
+      name: "ATEEZ",
+      type: "Grupo",
+      debut: "2018",
+      company: "KQ Entertainment",
+      members: ["Hongjoong", "Seonghwa", "Yunho", "Yeosang", "San", "Mingi", "Wooyoung", "Jongho"],
+      img: "Logos kpop/ateez.jpg",
+      info: [
+        "Debut: 24 de octubre de 2018",
+        "Empresa: KQ Entertainment",
+        "Significado: 'A TEEnager Z'",
+        "Fandom: ATINY"
+      ],
+      highlights: [
+        "Conocidos por sus poderosas presentaciones en vivo",
+        "Concepto de piratas y aventuras",
+        "Rápido crecimiento internacional",
+        "Canción debut: 'Pirate King'"
+      ]
+    },
+    "Fifty Fifty": {
+      name: "FIFTY FIFTY",
+      type: "Grupo",
+      debut: "2022",
+      company: "ATTRAKT",
+      members: ["Saena", "Aran", "Keena", "Sio"],
+      img: "Logos kpop/fifty-fifty.webp",
+      info: [
+        "Debut: 18 de noviembre de 2022",
+        "Empresa: ATTRAKT",
+        "Significado: '50% talento, 50% esfuerzo'",
+        "Fandom: HUNNIES"
+      ],
+      highlights: [
+        "'Cupid' se volvió viral internacionalmente",
+        "Récord de grupo más rápido en entrar al Billboard Hot 100",
+        "Sonido fresco y accesible",
+        "Canción debut: 'The Beginning'"
+      ]
+    },
+    "EXO": {
+      name: "EXO",
+      type: "Grupo",
+      debut: "2012",
+      company: "SM Entertainment",
+      members: ["Xiumin", "Suho", "Lay", "Baekhyun", "Chen", "Chanyeol", "D.O.", "Kai", "Sehun"],
+      img: "Logos kpop/exo.png",
+      info: [
+        "Debut: 8 de abril de 2012",
+        "Empresa: SM Entertainment",
+        "Concepto inicial: poderes sobrenaturales",
+        "Fandom: EXO-L"
+      ],
+      highlights: [
+        "Uno de los grupos más vendidos de Corea",
+        "Divididos inicialmente en EXO-K y EXO-M",
+        "Miembros exitosos en solitario y actuación",
+        "Canción debut: 'MAMA'"
+      ]
+    },
+    "P1Harmony": {
+      name: "P1Harmony",
+      type: "Grupo",
+      debut: "2020",
+      company: "FNC Entertainment",
+      members: ["Keeho", "Theo", "Jiung", "Intak", "Soul", "Jongseob"],
+      img: "Logos kpop/P1HLogo.webp",
+      info: [
+        "Debut: 28 de octubre de 2020",
+        "Empresa: FNC Entertainment",
+        "Significado: 'Pursuing Harmony'",
+        "Fandom: P1ece"
+      ],
+      highlights: [
+        "Debut con película 'P1H: A New World Begins'",
+        "Enfoque en mensajes positivos y armonía",
+        "Raperos y bailarines talentosos",
+        "Canción debut: 'SIREN'"
+      ]
+    },
+    "Baby Monster": {
+      name: "BABYMONSTER",
+      type: "Grupo",
+      debut: "2023",
+      company: "YG Entertainment",
+      members: ["Ruka", "Pharita", "Asa", "Ahyeon", "Rami", "Rora", "Chiquita"],
+      img: "Logos kpop/babymonster.jpg",
+      info: [
+        "Debut: 27 de noviembre de 2023",
+        "Empresa: YG Entertainment",
+        "Primer grupo femenino de YG después de BLACKPINK",
+        "Fandom: BABY"
+      ],
+      highlights: [
+        "Pre-debut con millones de visualizaciones en YouTube",
+        "Miembros de múltiples nacionalidades",
+        "Gran expectativa como sucesoras de BLACKPINK",
+        "Canción debut: 'BATTER UP'"
+      ]
+    },
+    "2PM": {
+      name: "2PM",
+      type: "Grupo",
+      debut: "2008",
+      company: "JYP Entertainment",
+      members: ["Jun. K", "Nichkhun", "Taecyeon", "Wooyoung", "Junho", "Chansung"],
+      img: "Logos kpop/2pm.webp",
+      info: [
+        "Debut: 4 de septiembre de 2008",
+        "Empresa: JYP Entertainment",
+        "Conocidos como 'Bestas del K-pop'",
+        "Fandom: Hottest"
+      ],
+      highlights: [
+        "Conocidos por su concepto masculino y poderoso",
+        "Éxito tanto en Corea como en Japón",
+        "Miembros activos en actuación y variedades",
+        "Canción debut: '10 Points out of 10 Points'"
+      ]
+    },
+    "GOT7": {
+      name: "GOT7",
+      type: "Grupo",
+      debut: "2014",
+      company: "JYP Entertainment",
+      members: ["JB", "Mark", "Jackson", "Jinyoung", "Youngjae", "BamBam", "Yugyeom"],
+      img: "Logos kpop/got7.webp",
+      info: [
+        "Debut: 16 de enero de 2014",
+        "Empresa: JYP Entertainment",
+        "Primer grupo masculino de JYP después de 2PM",
+        "Fandom: I GOT7"
+      ],
+      highlights: [
+        "Conocidos por sus acrobacias y coreografías aéreas",
+        "Miembros multiculturales (Corea, China, Tailandia, Hong Kong, EE.UU.)",
+        "Todos los miembros renovaron contrato con Warner Music Korea",
+        "Canción debut: 'Girls Girls Girls'"
+      ]
+    },
+    "Monsta X": {
+      name: "MONSTA X",
+      type: "Grupo",
+      debut: "2015",
+      company: "Starship Entertainment",
+      members: ["Shownu", "Minhyuk", "Kihyun", "Hyungwon", "Joohoney", "I.M"],
+      img: "Logos kpop/monstax.jpg",
+      info: [
+        "Debut: 14 de mayo de 2015",
+        "Empresa: Starship Entertainment",
+        "Formados a través del programa 'NO.MERCY'",
+        "Fandom: MONBEBE"
+      ],
+      highlights: [
+        "Conocidos por su poderoso estilo hip-hop",
+        "Gran éxito internacional especialmente en Estados Unidos",
+        "Colaboración con Steve Aoki en 'Play It Cool'",
+        "Canción debut: 'Trespass'"
+      ]
+    },
+    "Pentagon": {
+      name: "PENTAGON",
+      type: "Grupo",
+      debut: "2016",
+      company: "CUBE Entertainment",
+      members: ["Hui", "Jinho", "Hongseok", "Shinwon", "Yeo One", "Yan An", "Yuto", "Kino", "Wooseok"],
+      img: "Logos kpop/pentagon.webp",
+      info: [
+        "Debut: 10 de octubre de 2016",
+        "Empresa: CUBE Entertainment",
+        "Formados a través del programa 'PENTAGON MAKER'",
+        "Fandom: UNIVERSE"
+      ],
+      highlights: [
+        "Conocidos por su autoproducción (Hui es compositor principal)",
+        "'Shine' se convirtió en un éxito viral en 2018",
+        "Miembros de Corea, Japón y China",
+        "Canción debut: 'Gorilla'"
+      ]
+    },
+    "MAMAMOO": {
+      name: "MAMAMOO",
+      type: "Grupo",
+      debut: "2014",
+      company: "RBW",
+      members: ["Solar", "Moonbyul", "Wheein", "Hwasa"],
+      img: "Logos kpop/mamamoo.jpg",
+      info: [
+        "Debut: 18 de junio de 2014",
+        "Empresa: RBW",
+        "Conocidas como 'Diosas del Vocal'",
+        "Fandom: MOOMOO"
+      ],
+      highlights: [
+        "Reconocidas por sus poderosas voces y armonías",
+        "Conocidas por su espontaneidad en el escenario",
+        "Todas las miembros tienen carreras solistas exitosas",
+        "Canción debut: 'Mr. Ambiguous'"
+      ]
+    },
+    "STAYC": {
+      name: "STAYC",
+      type: "Grupo",
+      debut: "2020",
+      company: "High Up Entertainment",
+      members: ["Sumin", "Sieun", "Isa", "Seeun", "Yoon", "J"],
+      img: "Logos kpop/stayc.webp",
+      info: [
+        "Debut: 12 de noviembre de 2020",
+        "Empresa: High Up Entertainment",
+        "Producidas por Black Eyed Pilseung",
+        "Fandom: SWITH"
+      ],
+      highlights: [
+        "Conocidas como el 'Grupo de la Teeny' por su atractivo juvenil",
+        "'ASAP' se volvió viral en TikTok internacionalmente",
+        "Todas las miembros coreanas",
+        "Canción debut: 'SO BAD'"
+      ]
+    },
+    "IVE": {
+      name: "IVE",
+      type: "Grupo",
+      debut: "2021",
+      company: "Starship Entertainment",
+      members: ["Yujin", "Gaeul", "Rei", "Wonyoung", "Liz", "Leeseo"],
+      img: "Logos kpop/ive.jpg",
+      info: [
+        "Debut: 1 de diciembre de 2021",
+        "Empresa: Starship Entertainment",
+        "Significado: 'I HAVE' - tener confianza y mostrar lo que tienen",
+        "Fandom: DIVEs"
+      ],
+      highlights: [
+        "Wonyoung y Yujin ex-miembros de IZ*ONE",
+        "Récords en charts coreanos desde su debut",
+        "'ELEVEN' ganó en programas musicales rápidamente",
+        "Canción debut: 'ELEVEN'"
+      ]
+    },
+    
+    // Solistas existentes
+    "Jun K": {
+      name: "Jun K",
+      type: "Solista",
+      debut: "2008",
+      company: "JYP Entertainment",
+      img: "Logo solistas/junk.jpg",
+      info: [
+        "Nombre real: Kim Min-jun",
+        "Fecha de nacimiento: 15 de enero de 1988",
+        "Posición: Vocalista principal, bailarín",
+        "Grupo principal: 2PM"
+      ],
+      highlights: [
+        "Conocido por su poderosa voz y habilidades de composición",
+        "Ha lanzado varios álbumes en solitario en Corea y Japón",
+        "Considerado uno de los vocalistas más talentosos de K-pop",
+        "También es productor y ha escrito canciones para otros artistas"
+      ]
+    },
+    "Hannah Bahng": {
+      name: "Hannah Bahng",
+      type: "Solista",
+      debut: "2023",
+      company: "Independiente",
+      img: "Logo solistas/hannahb.jpg",
+      info: [
+        "Nombre real: Hannah Bahng",
+        "Fecha de nacimiento: 2004",
+        "Hermana menor de Bang Chan (Stray Kids)",
+        "Artista emergente"
+      ],
+      highlights: [
+        "Hermana del líder de Stray Kids",
+        "Comenzó a ganar atención a través de redes sociales",
+        "Estilo musical único y personal",
+        "Potencial para crecer en la industria"
+      ]
+    },
+    "J.Y Park": {
+      name: "J.Y. Park",
+      type: "Solista",
+      debut: "1994",
+      company: "JYP Entertainment",
+      img: "Logo solistas/papijyp.jpg",
+      info: [
+        "Nombre real: Park Jin-young",
+        "Fecha de nacimiento: 13 de diciembre de 1971",
+        "Fundador de JYP Entertainment",
+        "Conocido como 'El Presidente'"
+      ],
+      highlights: [
+        "Fundador de una de las Big 3 empresas de K-pop",
+        "Éxitos como 'Honey' y 'She Was Pretty'",
+        "Productor de grupos como Wonder Girls, 2PM, TWICE",
+        "Participación en programas como 'K-pop Star'"
+      ]
+    },
+    "BoA": {
+      name: "BoA",
+      type: "Solista",
+      debut: "2000",
+      company: "SM Entertainment",
+      img: "Logo solistas/boa.png",
+      info: [
+        "Nombre real: Kwon Bo-ah",
+        "Fecha de nacimiento: 5 de noviembre de 1986",
+        "Apodada 'Reina del K-pop'",
+        "Activa en Corea, Japón y Estados Unidos"
+      ],
+      highlights: [
+        "Pionera en abrir el mercado japonés para el K-pop",
+        "Ha vendido más de 20 millones de álbumes en todo el mundo",
+        "Primera artista coreana en encabezar las listas Oricon en Japón",
+        "Ha sido juez en programas como 'K-pop Star' y 'Produce 101'"
+      ]
+    },
+    "Jackson Wang": {
+      name: "Jackson Wang",
+      type: "Solista",
+      debut: "2014",
+      company: "TEAM WANG",
+      img: "Logo solistas/jacksonw.jpg",
+      info: [
+        "Nombre real: Jackson Wang",
+        "Fecha de nacimiento: 28 de marzo de 1994",
+        "Ex-miembro de GOT7",
+        "Fundador de TEAM WANG"
+      ],
+      highlights: [
+        "Carrera exitosa tanto en Corea como en China",
+        "Fundador de su propia compañía TEAM WANG",
+        "Conocido por su carisma y habilidades de rap",
+        "Colaboraciones internacionales"
+      ]
+    },
+    "G-Dragon": {
+      name: "G-Dragon",
+      type: "Solista",
+      debut: "2006",
+      company: "YG Entertainment",
+      img: "Logo solistas/gdragon.webp",
+      info: [
+        "Nombre real: Kwon Ji-yong",
+        "Fecha de nacimiento: 18 de agosto de 1988",
+        "Ex-líder de BIGBANG",
+        "Conocido como 'Rey del K-pop antiguo'"
+      ],
+      highlights: [
+        "Considerado un ícono de la moda y tendencias en Corea",
+        "Ha ganado múltiples premios como 'Canción del Año' en los MAMA",
+        "Su álbum 'Coup D'Etat' fue el primero de un solista coreano en entrar en el Billboard 200",
+        "Conocido por su estilo musical innovador y vanguardista"
+      ]
+    },
+    "Bam Bam": {
+      name: "Bam Bam",
+      type: "Solista",
+      debut: "2014",
+      company: "ABYSS Company",
+      img: "Logo solistas/bam bam.png",
+      info: [
+        "Nombre real: Kunpimook Bhuwakul",
+        "Fecha de nacimiento: 2 de mayo de 1997",
+        "Ex-miembro de GOT7",
+        "Nacionalidad: Tailandés"
+      ],
+      highlights: [
+        "Popular en Tailandés y Corea",
+        "Conocido por su personalidad divertida en variedades",
+        "Éxito como solista después de GOT7",
+        "Colaboraciones con artistas tailandeses"
+      ]
+    },
+    "T.O.P": {
+      name: "T.O.P",
+      type: "Solista",
+      debut: "2006",
+      company: "YG Entertainment",
+      info: [
+        "Nombre real: Choi Seung-hyun",
+        "Fecha de nacimiento: 4 de noviembre de 1987",
+        "Ex-iembro de BIGBANG",
+        "Conocido por su voz de bajo única"
+      ],
+      highlights: [
+        "Voz de bajo distintiva en el K-pop",
+        "También actor reconocido",
+        "Estilo artístico y vanguardista",
+        "Carrera solista exitosa además de BIGBANG"
+      ]
+    },
+    "Ski-Hy": {
+      name: "Ski-Hy",
+      type: "Solista",
+      debut: "2020",
+      company: "Independiente",
+      info: [
+        "Artista emergente",
+        "Enfoque en música alternativa",
+        "Desarrollando su estilo único",
+        "Creciente presencia en plataformas digitales"
+      ],
+      highlights: [
+        "Sonido fresco y diferente en la escena",
+        "Enfoque en letras personales y auténticas",
+        "Crecimiento orgánico a través de redes sociales",
+        "Potencial para destacar en el futuro"
+      ]
+    },
+    "Milli": {
+      name: "Milli",
+      type: "Solista",
+      debut: "2021",
+      company: "YUPP!",
+      info: [
+        "Nombre real: Danupha Khanatheerakul",
+        "Fecha de nacimiento: 2002",
+        "Nacionalidad: Tailandés",
+        "Conocida por 'MILLI DANCE'"
+      ],
+      highlights: [
+        "Ganó atención viral internacional con 'MILLI DANCE'",
+        "Primera artista tailandesa en Coachella",
+        "Combina elementos tailandeses con música moderna",
+        "Representación de la cultura tailandesa"
+      ]
+    },
+    "TABLO": {
+      name: "TABLO",
+      type: "Solista",
+      debut: "2009",
+      company: "HIGHGRND",
+      img: "Logo solistas/tablo.jpg",
+      info: [
+        "Nombre real: Lee Seon-woong",
+        "Fecha de nacimiento: 22 de julio de 1980",
+        "Líder de Epik High",
+        "Fundador de HIGHGRND"
+      ],
+      highlights: [
+        "Líder del influyente grupo Epik High",
+        "Graduado de Stanford University",
+        "Letras profundas y poéticas",
+        "Influencia significativa en el hip-hop coreano"
+      ]
+    },
+    "Kim Chang-Wan": {
+      name: "Kim Chang-Wan",
+      type: "Solista",
+      debut: "1977",
+      company: "Antenna",
+      info: [
+        "Fecha de nacimiento: 22 de febrero de 1954",
+        "Ex-líder de Sanulrim",
+        "Actor y personalidad de televisión",
+        "Artista veterano respetado"
+      ],
+      highlights: [
+        "Líder de la banda legendaria Sanulrim",
+        "Carrera multifacética: música, actuación, televisión",
+        "Respetado como leyenda del rock coreano",
+        "Influencia en generaciones de músicos"
+      ]
+    },
+    "Kim Jennie": {
+      name: "Jennie",
+      type: "Solista",
+      debut: "2016",
+      company: "YG Entertainment",
+      img: "Logo solistas/jennie.jpg",
+      info: [
+        "Nombre real: Kim Jennie",
+        "Fecha de nacimiento: 16 de enero de 1996",
+        "Ex-miembro del antiguo grupo BLACKPINK",
+        "Conocida como 'Human Chanel'"
+      ],
+      highlights: [
+        "Primer miembro de BLACKPINK en debutar como solista",
+        "'SOLO' fue un éxito comercial masivo",
+        "Ícono de moda y tendencias",
+        "Una de las idols más influyentes"
+      ]
+    },
+    "LA. Lisa": {
+      name: "LISA",
+      type: "Solista",
+      debut: "2016",
+      company: "YG Entertainment",
+      img: "Logo solistas/lisa.avif",
+      info: [
+        "Nombre real: Lalisa Manoban",
+        "Fecha de nacimiento: 27 de marzo de 1997",
+        "Ex-miembro del antiguo grupo BLACKPINK",
+        "Nacionalidad: Tailandés"
+      ],
+      highlights: [
+        "Baile excepcional - conocida como 'Diosa del Baile'",
+        "'LALISA' rompió récords en YouTube",
+        "Primer solista K-pop en ganar un MTV VMA",
+        "Inmensa popularidad global especialmente en el sudeste asiático"
+      ]
+    },
+    "Rosé": {
+      name: "ROSÉ",
+      type: "Solista",
+      debut: "2016",
+      company: "YG Entertainment",
+      img: "Logo solistas/rose.jpg",
+      info: [
+        "Nombre real: Roseanne Park",
+        "Fecha de nacimiento: 11 de febrero de 1997",
+        "Ex-miembro del antiguo grupo BLACKPINK",
+        "Nacionalidad: Australiana-Coreana"
+      ],
+      highlights: [
+        "Vocalista principal de BLACKPINK",
+        "'On The Ground' debutó #1 en Billboard Global 200",
+        "Estilo vocal distintivo y emotivo",
+        "Guitarrista talentosa"
+      ]
+    },
+    "Kim Jisoo": {
+      name: "JISOO",
+      type: "Solista",
+      debut: "2016",
+      company: "YG Entertainment",
+      img: "Logo solistas/jisoo.jpg",
+      info: [
+        "Nombre real: Kim Ji-soo",
+        "Fecha de nacimiento: 3 de enero de 1995",
+        "Ex-miembro del antiguo grupo BLACKPINK",
+        "Visual principal y actriz"
+      ],
+      highlights: [
+        "Debut solista con 'ME' en 2023",
+        "Actriz en dramas como 'Snowdrop'",
+        "Conocida por su belleza visual",
+        "Vocalista estable y actriz talentosa"
+      ]
+    }
+  };
+
+  // Variables globales
+  let editMode = false;
+  let favoriteMode = false;
+  let favorites = JSON.parse(localStorage.getItem('kpopFavorites')) || [];
+
+  // Configuración del modal
+  const modal = document.getElementById("artistModal");
+  const closeBtn = document.getElementsByClassName("close")[0];
+  const toast = document.getElementById("toast");
+
+  // Función para mostrar notificaciones toast
+  function showToast(message, duration = 3000) {
+    toast.textContent = message;
+    toast.classList.add("show");
+    setTimeout(() => {
+      toast.classList.remove("show");
+    }, duration);
+  }
+
+  // Función para abrir el modal con información del artista
+  function showArtistInfo(artistName) {
+    const artist = artistData[artistName];
+    if (!artist) {
+      showToast("Información no disponible para este artista");
+      return;
+    }
+
+    // Llenar el modal con la información del artista
+    document.getElementById("modalTitle").textContent = artist.name;
+    document.getElementById("modalSubtitle").textContent = `${artist.type} • Debut: ${artist.debut} • Empresa: ${artist.company}`;
+    
+    // Intentar cargar la imagen, si falla usar placeholder
+    const imgElement = document.getElementById("modalImg");
+    const imgPath = artist.img || `Kpop archivos/${artistName.toLowerCase().replace(/[^a-z0-9]/g, '')}.jpg`;
+    imgElement.src = imgPath;
+    imgElement.onerror = function() {
+      this.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 24 24'%3E%3Cpath fill='%23ff3b6f' d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z'/%3E%3C/svg%3E";
+    };
+
+    // Llenar información general
+    const infoList = document.getElementById("modalInfo");
+    infoList.innerHTML = artist.info.map(item => `<li>${item}</li>`).join('');
+    
+    // Si es un grupo, agregar información de miembros
+    if (artist.members) {
+      infoList.innerHTML += `<li><strong>Miembros:</strong> ${artist.members.join(", ")}</li>`;
+    }
+
+    // Llenar datos destacados
+    const highlightsList = document.getElementById("modalHighlights");
+    highlightsList.innerHTML = artist.highlights.map(item => `<li>${item}</li>`).join('');
+
+    // Mostrar el modal
+    modal.style.display = "block";
+  }
+
+  // Funciones para los botones de edits
+  function toggleEditMode() {
+    editMode = !editMode;
+    if (editMode) {
+      showToast("Modo edición activado - Haz clic en cualquier artista para editar");
+      document.querySelectorAll('.card').forEach(card => {
+        card.style.border = "2px dashed #ff3b6f";
+      });
+    } else {
+      showToast("Modo edición desactivado");
+      document.querySelectorAll('.card').forEach(card => {
+        card.style.border = "";
+      });
+    }
+  }
+
+  function toggleFavoriteMode() {
+    favoriteMode = !favoriteMode;
+    if (favoriteMode) {
+      showToast("Modo favoritos activado - Haz clic en los artistas para agregar/quitar de favoritos");
+    } else {
+      showToast("Modo favoritos desactivado");
+    }
+  }
+
+  function sharePage() {
+    if (navigator.share) {
+      navigator.share({
+        title: 'K-Pop Universe',
+        text: 'Descubre el maravilloso mundo del K-Pop',
+        url: window.location.href
+      })
+      .then(() => showToast('¡Contenido compartido!'))
+      .catch(() => showToast('Error al compartir'));
+    } else {
+      // Fallback para navegadores que no soportan Web Share API
+      navigator.clipboard.writeText(window.location.href)
+        .then(() => showToast('¡Enlace copiado al portapapeles!'))
+        .catch(() => showToast('Error al copiar enlace'));
+    }
+  }
+
+  function showSettings() {
+    showToast("Configuración - Próximamente más opciones personalizables");
+    // Aquí podrías abrir otro modal con configuraciones
+  }
+
+  // Función para manejar favoritos
+  function toggleFavorite(artistName) {
+    const index = favorites.indexOf(artistName);
+    const card = document.querySelector(`.card[data-artist="${artistName}"]`);
+    
+    if (index === -1) {
+      // Agregar a favoritos
+      favorites.push(artistName);
+      card.classList.add('favorited');
+      showToast(`❤️ ${artistName} agregado a favoritos`);
+    } else {
+      // Quitar de favoritos
+      favorites.splice(index, 1);
+      card.classList.remove('favorited');
+      showToast(`💔 ${artistName} removido de favoritos`);
+    }
+    
+    // Guardar en localStorage
+    localStorage.setItem('kpopFavorites', JSON.stringify(favorites));
+  }
+
+  // Cerrar el modal
+  closeBtn.onclick = function() {
+    modal.style.display = "none";
+  }
+
+  // Asignar eventos de clic a todas las tarjetas
+  document.addEventListener('DOMContentLoaded', function() {
+    const cards = document.querySelectorAll('.card[data-artist]');
+    
+    // Marcar favoritos existentes
+    favorites.forEach(fav => {
+      const card = document.querySelector(`.card[data-artist="${fav}"]`);
+      if (card) card.classList.add('favorited');
+    });
+    
+    cards.forEach(card => {
+      card.addEventListener('click', function() {
+        const artistName = this.getAttribute('data-artist');
+        
+        if (favoriteMode) {
+          toggleFavorite(artistName);
+        } else if (editMode) {
+          showToast(`Editando: ${artistName} - Función en desarrollo`);
+          // Aquí podrías abrir un formulario de edición
+        } else {
+          showArtistInfo(artistName);
+        }
+      });
+    });
+  });
+
+  // Código del canvas existente
+  const canvas = document.getElementById("canvas");
+  const c = canvas.getContext("2d");
+
+  let dibujando = false;
+  let x = 0,
+      y = 0;
+
+  // Al hacer click en el canvas
+  canvas.onmousedown = (e) => {
+      dibujando = true;
+      // Captura la posición inicial del mouse
+      x = e.offsetX;
+      y = e.offsetY;
+  };
+
+  // Cuando el mouse se suelta
+  canvas.onmouseup = () => {
+      dibujando = false;
+  };
+
+  // Cuando el mouse sale del canvas
+  canvas.onmouseleave = () => {
+      dibujando = false;
+  };
+
+  // Cuando el mouse se mueve sobre el canvas
+  canvas.onmousemove = (e) => {
+      if (!dibujando) return;
+
+      c.beginPath();
+      c.moveTo(x, y); // Desde donde dejamos el trazo anterior
+      c.lineTo(e.offsetX, e.offsetY); // Al punto actual
+      c.strokeStyle = "purple"
+      c.stroke(); // Dibuja la línea
+      x = e.offsetX; // Actualiza las coordenadas de x
+      y = e.offsetY; // Actualiza las coordenadas de y
+  };
+
+  // Función para limpiar el canvas
+  function limpiar() {
+      c.clearRect(0, 0, canvas.width, canvas.height); // Borra el contenido del canvas
+  }
+</script>
+
+</body>
+</html>
